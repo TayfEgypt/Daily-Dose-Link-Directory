@@ -13,3 +13,6 @@ __pycache__/
 # Node, if a tool is ever added
 node_modules/
 npm-debug.log*
+
+# Brand source material — 200MB+ of PDFs and artwork, kept locally only
+Brand Assets/

@@ -8,14 +8,15 @@
 (function (global) {
   'use strict';
 
+  /* Headline and support line are the brand's own, from the company
+     profile. The lockup already says "Coffee Roasters", so nothing
+     repeats it here. */
   const SITE = {
-    kicker: 'Coffee Roasters',
-    /* the booklet's own heading for the paragraph below it */
-    title: 'A glimpse about us before you dig in!',
+    title: 'More than coffee. It’s a daily dose of everything good.',
     about:
-      'What started as a cozy corner in El Gouna back in 2022 has grown into ' +
-      'more than just a coffee spot—it’s your daily escape. Where specialty ' +
-      'coffee, good vibes, and all-day brunch come together.',
+      'Good coffee, good food, good people. Made for the everyday moments ' +
+      'that turn into something more.',
+    /* the first line is set in the display face, lowercased by the CSS */
     signoff: ['Roasted in house, always.', 'See you tomorrow?'],
   };
 

@@ -1,64 +1,69 @@
 /* ==================================================================
    Daily Dose Coffee Roasters — link tree
    ------------------------------------------------------------------
-   Phone-first. The printed booklet is the design system: cream paper,
-   green ink, LeMonde Livre italic display, hand-drawn markers.
+   Phone-first. The brand package is the design system: butter cream
+   paper, green ink, Coolvetica display set lowercase with a trailing
+   period, Google Sans for everything else.
 
    Light is the default. Dark mode is opt-in via the toggle and swaps
-   the paper for a warm charcoal — deliberately not green, so the
-   booklet-green cover panel and the orange accents still read.
+   the cream for the deep forest green the brand already uses as its
+   menu background, with cream ink on top.
    ================================================================== */
 
 /* ------------------------------------------------------------------ *
    1. Fonts (self-hosted — the page makes no third-party requests)
  * ------------------------------------------------------------------ */
+/* Display. Static weight; Coolvetica only ships the one. */
 @font-face {
-  font-family: 'LeMonde';
-  src: url('../assets/fonts/LeMondeLivre-Normal.woff2') format('woff2');
+  font-family: 'Coolvetica';
+  src: url('../assets/fonts/Coolvetica.woff2') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
+/* Body/UI. Variable, 400–700 on the wght axis. */
 @font-face {
-  font-family: 'LeMonde';
-  src: url('../assets/fonts/LeMondeLivre-Italic.woff2') format('woff2');
-  font-weight: 400; font-style: italic; font-display: swap;
-}
-@font-face {
-  font-family: 'LeMonde';
-  src: url('../assets/fonts/LeMondeLivre-SemiBold.woff2') format('woff2');
-  font-weight: 600; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: 'Figtree';
-  src: url('../assets/fonts/Figtree.woff2') format('woff2');
-  font-weight: 300 900; font-style: normal; font-display: swap;
+  font-family: 'Google Sans';
+  src: url('../assets/fonts/GoogleSans.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
 }
 
 /* ------------------------------------------------------------------ *
    2. Tokens
  * ------------------------------------------------------------------ */
 :root {
-  /* brand ink, sampled from the source artwork */
-  --paper:    #F2F0E2;
-  --ink:      #1B582C;
-  --ink-deep: #1C4425;   /* the booklet cover green */
-  --orange:   #F68F43;
-  --matcha:   #75A03F;
-  --gold:     #CD8331;
+  /* brand palette, sampled from the company profile */
+  --paper:  #FFF5D5;   /* butter cream — the dominant background */
+  --green:  #2B773A;   /* primary ink on cream */
+  --forest: #083000;   /* deep green field; the menus' own background */
+  --cream:  #FFF6CF;   /* ink and cards on forest */
+  --maroon: #51140F;   /* solid accent panels */
+  --clay:   #B95940;   /* display accent, secondary */
 
   /* semantic — the dark block below remaps these */
-  --bg:        var(--paper);
-  --surface:   #F8F6EA;
-  --fg:        var(--ink);
-  --fg-soft:   color-mix(in srgb, var(--ink) 66%, var(--paper));
-  --fg-faint:  color-mix(in srgb, var(--ink) 40%, var(--paper));
-  --rule:      color-mix(in srgb, var(--ink) 18%, var(--paper));
-  --rule-firm: color-mix(in srgb, var(--ink) 38%, var(--paper));
-  --shadow:    color-mix(in srgb, var(--ink) 16%, transparent);
+  --bg:       var(--paper);
+  --surface:  #FFFAE7;                                   /* cards, a shade above paper */
+  --panel:    var(--forest);                             /* the emphasis block */
+  --panel-fg: var(--cream);
+  /* Hierarchy on cream runs through the palette, not through tint: the
+     brand green is already close to the 4.5:1 floor against #FFF5D5, so
+     anything washed out from it stops being legible. Display and labels
+     take the deep forest, supporting copy stays in the green, and only
+     the very quietest line lifts — just far enough to still clear AA. */
+  --fg:       var(--green);
+  --fg-strong: var(--forest);                            /* display headings */
+  --fg-soft:  var(--green);
+  --fg-faint: color-mix(in srgb, var(--green) 94%, var(--paper));
+  --accent:   var(--clay);                               /* icons, display */
+  --accent-ink: color-mix(in srgb, var(--clay) 75%, var(--maroon));  /* clay, at text size */
+  --accent-deep: var(--maroon);
+  --rule:      color-mix(in srgb, var(--green) 24%, var(--paper));
+  --rule-firm: color-mix(in srgb, var(--green) 72%, var(--paper));
+  --shadow:    color-mix(in srgb, var(--forest) 20%, transparent);
 
   --col:      30rem;   /* home column */
   --col-wide: 38rem;   /* menu column */
-  --r:    1.25rem;
-  --r-sm: .75rem;
+  /* generous radii — the brand's own panels are softly rounded */
+  --r:    1.5rem;
+  --r-sm: .9rem;
 
   /* Vertical rhythm. Steps rather than one flat interval, so blocks group.
      The larger ones scale with viewport HEIGHT: a short phone compresses
@@ -75,19 +80,23 @@
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
-/* Opt-in dark mode. Warm charcoal rather than a second green, so the
-   green cover and the orange accents stay distinguishable. */
+/* Opt-in dark mode: the brand's deep forest with cream ink. Cards turn
+   into the cream panels the printed menus float on that field. */
 :root[data-theme='dark'] {
-  --bg:        #1A1917;
-  --surface:   #24231F;
-  --fg:        var(--paper);
-  --fg-soft:   color-mix(in srgb, var(--paper) 72%, #1A1917);
-  --fg-faint:  color-mix(in srgb, var(--paper) 46%, #1A1917);
-  --rule:      color-mix(in srgb, var(--paper) 16%, #1A1917);
-  --rule-firm: color-mix(in srgb, var(--paper) 36%, #1A1917);
+  --bg:        var(--forest);
+  --surface:   #0E3D06;
+  --panel:     var(--cream);
+  --panel-fg:  var(--forest);
+  --fg:        var(--cream);
+  --fg-strong: var(--cream);
+  --fg-soft:   color-mix(in srgb, var(--cream) 76%, var(--forest));
+  --fg-faint:  color-mix(in srgb, var(--cream) 58%, var(--forest));
+  --accent:    #D97C62;                /* clay, lifted to clear the dark field */
+  --accent-ink: #D97C62;
+  --accent-deep: #E8A48C;
+  --rule:      color-mix(in srgb, var(--cream) 22%, var(--forest));
+  --rule-firm: color-mix(in srgb, var(--cream) 46%, var(--forest));
   --shadow:    rgba(0, 0, 0, .5);
-  --orange:    #FBA45E;
-  --gold:      #E0A055;
 }
 
 /* ------------------------------------------------------------------ *
@@ -103,7 +112,7 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
-  font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -123,25 +132,42 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 button:disabled { opacity: .32; cursor: default; }
 a { color: inherit; text-decoration: none; }
 
-:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: .35rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .4rem; }
+
+/* The brand's display voice: Coolvetica, tight and chunky. Everything
+   that leads a block is set in it. */
+.intro__title, .pagehead__title, .city__name, .link__label,
+.branch__name, .topbar__title b, .signoff strong {
+  font-family: 'Coolvetica', 'Google Sans', ui-sans-serif, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.005em;
+  line-height: 1.04;
+}
+/* Section headings go lowercase with a trailing period — the strongest
+   cue in the brand's own menu artwork. The casing is presentational, so
+   it lives here; the period is written into the markup, where it is read
+   aloud and travels with copied text. */
+.pagehead__title, .city__name, .link__label, .signoff strong {
+  text-transform: lowercase;
+}
 
 .skip {
   position: fixed; top: -100px; left: 50%; z-index: 99;
   transform: translateX(-50%);
-  padding: .7rem 1.1rem; border-radius: 0 0 .8rem .8rem;
+  padding: .7rem 1.1rem; border-radius: 0 0 .9rem .9rem;
   background: var(--fg); color: var(--bg);
   font-size: .8rem; font-weight: 600;
 }
 .skip:focus { top: 0; }
 
-/* paper grain — keeps flat colour from reading as "digital" */
+/* paper grain — keeps a flat cream from reading as "digital" */
 .grain {
   position: fixed; inset: -20%;
   z-index: 0; pointer-events: none;
-  opacity: .32; mix-blend-mode: multiply;
+  opacity: .2; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
-:root[data-theme='dark'] .grain { mix-blend-mode: screen; opacity: .07; }
+:root[data-theme='dark'] .grain { mix-blend-mode: screen; opacity: .05; }
 
 .app { position: relative; z-index: 1; }
 .app:focus { outline: none; }
@@ -162,8 +188,8 @@ a { color: inherit; text-decoration: none; }
 
 .nums { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
 .ico { flex: none; }
-.ico--orange { color: var(--orange); }
-.ico--gold   { color: var(--gold); }
+.ico--accent { color: var(--accent); }
+.ico--deep   { color: var(--accent-deep); }
 
 /* ------------------------------------------------------------------ *
    4. Entrance choreography
@@ -173,10 +199,6 @@ a { color: inherit; text-decoration: none; }
   to   { opacity: 1; transform: none; }
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes bob {
-  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
-  50%      { transform: translateY(-.45rem) rotate(1.2deg); }
-}
 
 .rise {
   animation: rise .62s var(--ease-out) both;
@@ -184,47 +206,28 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rise, .brand { animation: fade .01s both; }
-  .mascot { animation: none; }
 }
 
 /* ------------------------------------------------------------------ *
-   5. Hero — no green panel; the wordmark leads on cream paper
+   5. Hero — the official lockup, leading on cream
  * ------------------------------------------------------------------ */
-.hero { position: relative; isolation: isolate; }
+.hero { position: relative; isolation: isolate; margin-bottom: var(--sp-block); }
 .hero__in {
   width: 100%; max-width: var(--col);
   margin-inline: auto;
   padding-inline: var(--pad);
+  padding-top: calc(2.4rem + env(safe-area-inset-top));
+  text-align: center;
 }
 
-/* --- wordmark ---------------------------------------------------- */
+/* --- lockup ------------------------------------------------------ */
 .brand { animation: rise .8s var(--ease-out) both .1s; }
 .brand {
   display: flex; flex-direction: column; align-items: center;
-  text-align: center;
 }
-.brand__mark { width: min(20rem, 82%); }
-.brand__kicker {
-  display: block; margin-top: .5rem;
-  font-size: .66rem; font-weight: 600;
-  letter-spacing: .34em; text-transform: uppercase;
-  opacity: .66;
-}
-
-/* --- mascot ------------------------------------------------------ */
-.mascot {
-  width: clamp(4.6rem, 22vw, 6.4rem);
-  transform-origin: 60% 90%;
-  animation: bob 7s ease-in-out infinite;
-}
-
-.hero__in {
-  padding-top: calc(3rem + env(safe-area-inset-top));
-  padding-bottom: 0;
-  text-align: center;
-}
-.hero { margin-bottom: var(--sp-block); }
-.mascot { margin: 1.6rem auto 0; }
+/* The stacked lockup already carries "Coffee Roasters", so nothing is
+   set beneath it. */
+.brand__mark { width: min(17rem, 74%); }
 
 /* ------------------------------------------------------------------ *
    6. Shell
@@ -237,23 +240,20 @@ a { color: inherit; text-decoration: none; }
 .wrap--wide { max-width: var(--col-wide); }
 .stack { display: flex; flex-direction: column; }
 
-/* --- intro: the page heading + the about paragraph ---------------- */
+/* --- intro: the headline + its support line ---------------------- */
 .intro { text-align: center; }
 .intro__title {
   margin-inline: auto;
-  max-width: 22ch;
-  font-family: 'LeMonde', serif; font-style: italic; font-weight: 400;
-  font-size: clamp(1.5rem, 7.2vw, 2rem);
-  line-height: 1.12; letter-spacing: .004em;
+  max-width: 17ch;
+  font-size: clamp(1.75rem, 8.4vw, 2.4rem);
   text-wrap: balance;
-  color: var(--fg);
+  color: var(--fg-strong);
 }
 .intro__text {
   margin: var(--sp-related) auto 0;
   /* a readable measure rather than a full-width slab */
-  max-width: 36ch;
-  font-family: 'LeMonde', serif; font-style: italic;
-  font-size: .95rem; line-height: 1.58;
+  max-width: 34ch;
+  font-size: .95rem; line-height: 1.55;
   text-wrap: pretty;
   color: var(--fg-soft);
 }
@@ -261,47 +261,61 @@ a { color: inherit; text-decoration: none; }
 /* ------------------------------------------------------------------ *
    7. Link rows (home)
  * ------------------------------------------------------------------ */
-.links { gap: .6rem; }
+.links { gap: .7rem; }
 
 .link {
   position: relative;
   display: flex; align-items: center; gap: .95rem;
-  width: 100%; padding: 1.1rem 1.1rem;
-  border: 1.5px solid var(--rule-firm);
+  width: 100%; padding: 1.1rem 1.15rem;
+  border: 1.5px solid transparent;
   border-radius: var(--r);
-  text-align: left; overflow: hidden; isolation: isolate;
-  transition: border-color .3s var(--ease), color .3s var(--ease),
-              transform .18s var(--ease);
+  text-align: left; isolation: isolate;
+  transition: border-color .3s var(--ease), background-color .3s var(--ease),
+              color .3s var(--ease), transform .18s var(--ease),
+              box-shadow .3s var(--ease);
 }
-/* ink wash sweeps in, text flips to paper */
-.link::before {
-  content: '';
-  position: absolute; inset: 0; z-index: -1;
-  background: var(--fg);
-  transform: translateX(-101%);
-  transition: transform .42s var(--ease-out);
-}
-.link:hover, .link:focus-visible { border-color: var(--fg); color: var(--bg); }
-.link:hover::before, .link:focus-visible::before { transform: none; }
 .link:active { transform: scale(.985); }
-.link:hover .link__sub, .link:focus-visible .link__sub {
-  color: color-mix(in srgb, var(--bg) 78%, var(--fg));
-}
-.link:hover .ico, .link:focus-visible .ico { color: var(--bg); }
 
-.link__ico { width: 1.75rem; height: 1.75rem; }
+/* the emphasis block: a solid field, cream ink — inverted in dark mode,
+   where the cream card floats on the forest instead */
+.link--panel {
+  background: var(--panel); color: var(--panel-fg);
+  box-shadow: 0 .7rem 1.6rem -1.1rem var(--shadow);
+}
+.link--panel .link__sub { color: color-mix(in srgb, var(--panel-fg) 74%, var(--panel)); }
+.link--panel:hover, .link--panel:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 1.1rem 2.1rem -1.1rem var(--shadow);
+}
+.link--panel:hover:active { transform: scale(.985); }
+
+/* the quieter one: an outlined card on the cream */
+.link--quiet .link__label { color: var(--fg-strong); }
+.link--quiet {
+  border-color: var(--rule-firm);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+}
+.link--quiet:hover, .link--quiet:focus-visible {
+  border-color: var(--fg); background: var(--surface);
+}
+
+.link__ico { width: 1.8rem; height: 1.8rem; }
 .link__ico svg { width: 100%; height: 100%; }
 .link__txt { flex: 1 1 auto; min-width: 0; }
-.link__label { display: block; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.005em; }
+.link__label {
+  display: block;
+  font-size: 1.32rem;
+  /* Coolvetica is a display face: the row labels carry the brand voice
+     rather than being plain UI text. */
+}
 .link__sub {
-  display: block; margin-top: .1rem;
-  font-family: 'LeMonde', serif; font-style: italic;
-  font-size: .8125rem; line-height: 1.35;
+  display: block; margin-top: .12rem;
+  font-size: .8125rem; line-height: 1.38;
   color: var(--fg-soft);
   transition: color .3s var(--ease);
 }
 .link__go {
-  flex: none; width: 1.15rem; height: 1.15rem; opacity: .5;
+  flex: none; width: 1.15rem; height: 1.15rem; opacity: .6;
   transition: transform .32s var(--ease-out), opacity .3s var(--ease);
 }
 .link__go svg { width: 100%; height: 100%; }
@@ -329,10 +343,13 @@ a { color: inherit; text-decoration: none; }
 }
 .signoff {
   margin-top: var(--sp-block); text-align: center;
-  font-family: 'LeMonde', serif; font-style: italic;
-  font-size: .88rem; line-height: 1.5; color: var(--fg-faint);
+  font-size: .85rem; line-height: 1.5; color: var(--fg-faint);
 }
-.signoff strong { display: block; margin-bottom: .2rem; font-weight: 600; font-style: normal; letter-spacing: .01em; }
+.signoff strong {
+  display: block; margin-bottom: .15rem;
+  font-size: 1.05rem; font-weight: 400;
+  color: var(--accent-ink);
+}
 
 /* ------------------------------------------------------------------ *
    9. Sub-page header
@@ -356,12 +373,12 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar__title { flex: 1 1 auto; min-width: 0; }
 .topbar__title b {
-  display: block; font-size: .95rem; font-weight: 700; letter-spacing: -.005em;
+  display: block; font-size: 1.05rem; font-weight: 400;
+  color: var(--fg-strong);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .topbar__title span {
   display: block;
-  font-family: 'LeMonde', serif; font-style: italic;
   font-size: .75rem; color: var(--fg-faint);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -369,7 +386,7 @@ a { color: inherit; text-decoration: none; }
 .iconbtn {
   display: grid; place-items: center; flex: none;
   width: 2.6rem; height: 2.6rem;
-  border-radius: 50%; border: 1.5px solid var(--rule);
+  border-radius: 50%; border: 1.5px solid var(--rule-firm);
   transition: background-color .25s var(--ease), color .25s var(--ease),
               border-color .25s var(--ease);
 }
@@ -377,69 +394,70 @@ a { color: inherit; text-decoration: none; }
 .iconbtn:hover, .iconbtn:focus-visible {
   background: var(--fg); color: var(--bg); border-color: var(--fg);
 }
+/* on the full-screen viewer's near-black field, independent of theme */
 .iconbtn--onDark {
-  border-color: color-mix(in srgb, var(--paper) 34%, transparent);
-  color: var(--paper);
+  border-color: color-mix(in srgb, var(--cream) 34%, transparent);
+  color: var(--cream);
 }
 .iconbtn--onDark:hover, .iconbtn--onDark:focus-visible {
-  background: var(--paper); color: var(--ink-deep); border-color: var(--paper);
+  background: var(--cream); color: var(--forest); border-color: var(--cream);
 }
 
 .pagehead { padding-top: 2rem; }
 .pagehead__title {
-  font-family: 'LeMonde', serif; font-style: italic;
-  font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.05;
+  font-size: clamp(2.4rem, 11vw, 3.1rem);
+  color: var(--fg-strong);
 }
 .pagehead__lede {
-  margin-top: .6rem;
-  font-family: 'LeMonde', serif; font-style: italic;
+  margin-top: .55rem;
   font-size: .92rem; color: var(--fg-soft); text-wrap: pretty;
 }
 
 /* ------------------------------------------------------------------ *
    10. Branch cards — grouped under a heading per city
  * ------------------------------------------------------------------ */
-.branches { margin-top: 1.4rem; }
+.branches { margin-top: 1.6rem; }
 
-/* city heading: italic serif name, a rule filling the gap, a count */
+/* city heading: the brand's lowercase display with its period, a rule
+   filling the gap, then the count */
 .city + .city { margin-top: var(--sp-section); }
 .city__name {
-  display: flex; align-items: center; gap: .8rem;
-  margin-bottom: .85rem;
-  font-family: 'LeMonde', serif; font-style: italic; font-weight: 400;
-  font-size: 1.32rem; line-height: 1.2;
-  color: var(--fg);
+  display: flex; align-items: baseline; gap: .8rem;
+  margin-bottom: .9rem;
+  font-size: 1.6rem;
+  color: var(--accent-deep);
 }
 .city__name::after {
   content: ''; order: 1;
   flex: 1 1 auto; height: 1px;
   background: var(--rule);
+  transform: translateY(-.35rem);
 }
 .city__count {
   order: 2; flex: none;
-  font-family: 'Figtree', sans-serif; font-style: normal;
+  font-family: 'Google Sans', sans-serif; text-transform: none;
   font-size: .72rem; font-weight: 600; letter-spacing: .06em;
   color: var(--fg-faint);
 }
 
 .branch {
-  padding: 1.05rem;
+  padding: 1.1rem;
   border: 1.5px solid var(--rule); border-radius: var(--r);
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
   transition: border-color .28s var(--ease), background-color .28s var(--ease);
 }
-.branch + .branch { margin-top: .65rem; }
+.branch + .branch { margin-top: .7rem; }
 .branch:hover { border-color: var(--rule-firm); background: var(--surface); }
 
-.branch__head { display: flex; align-items: center; gap: .9rem; }
+.branch__head { display: flex; align-items: center; gap: .85rem; }
 .branch__ico { flex: none; width: 1.6rem; height: 1.6rem; }
 .branch__ico svg { width: 100%; height: 100%; }
 .branch__name {
   flex: 1 1 auto; min-width: 0;
-  font-size: .84rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .085em;
+  font-size: 1.22rem; font-weight: 500;
+  color: var(--fg-strong);
 }
-.branch__acts { display: flex; gap: .5rem; margin-top: .9rem; }
+.branch__acts { display: flex; gap: .5rem; margin-top: .95rem; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -468,7 +486,6 @@ a { color: inherit; text-decoration: none; }
 .menuhint {
   display: flex; align-items: center; gap: .45rem;
   padding-top: 1.4rem;
-  font-family: 'LeMonde', serif; font-style: italic;
   font-size: .86rem; color: var(--fg-faint);
 }
 .menuhint svg { flex: none; width: 1.05rem; height: 1.05rem; }
@@ -497,8 +514,8 @@ a { color: inherit; text-decoration: none; }
   position: absolute; right: .55rem; bottom: .55rem;
   min-width: 1.55rem; padding: .12rem .4rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink-deep) 74%, transparent);
-  color: var(--paper);
+  background: color-mix(in srgb, var(--forest) 78%, transparent);
+  color: var(--cream);
   font-size: .68rem; font-weight: 600; text-align: center;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -511,9 +528,9 @@ a { color: inherit; text-decoration: none; }
   bottom: calc(1rem + env(safe-area-inset-bottom));
   padding: .4rem .85rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
-  background: color-mix(in srgb, var(--ink-deep) 84%, transparent);
-  color: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent);
+  background: color-mix(in srgb, var(--forest) 86%, transparent);
+  color: var(--cream);
   font-size: .75rem; font-weight: 600; letter-spacing: .04em;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -526,7 +543,9 @@ a { color: inherit; text-decoration: none; }
 .lb {
   position: fixed; inset: 0; z-index: 60;
   display: flex; flex-direction: column;
-  background: #14150F;
+  /* the deepest brand green, so the artwork sits on the field it was
+     designed against rather than on neutral black */
+  background: #042100;
 }
 .lb[hidden] { display: none; }
 /* The overlay never animates its own opacity, so a stalled animation
@@ -545,7 +564,7 @@ a { color: inherit; text-decoration: none; }
   flex: none;
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   padding: calc(.7rem + env(safe-area-inset-top)) .8rem .7rem;
-  color: var(--paper);
+  color: var(--cream);
 }
 .lb__count { font-size: .82rem; font-weight: 600; letter-spacing: .06em; opacity: .85; }
 .lb__tools { display: flex; gap: .45rem; }
@@ -587,9 +606,9 @@ a { color: inherit; text-decoration: none; }
   display: grid; place-items: center;
   width: 2.8rem; height: 2.8rem;
   border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--paper) 26%, transparent);
-  background: color-mix(in srgb, #14150F 72%, transparent);
-  color: var(--paper);
+  border: 1.5px solid color-mix(in srgb, var(--cream) 26%, transparent);
+  background: color-mix(in srgb, #042100 74%, transparent);
+  color: var(--cream);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: background-color .25s var(--ease), transform .2s var(--ease);
@@ -597,7 +616,7 @@ a { color: inherit; text-decoration: none; }
 .lb__nav svg { width: 1.1rem; height: 1.1rem; }
 .lb__nav--prev { left: .6rem; }
 .lb__nav--next { right: .6rem; }
-.lb__nav:hover { background: var(--paper); color: #14150F; }
+.lb__nav:hover { background: var(--cream); color: #042100; }
 .lb__nav:active { transform: translateY(-50%) scale(.94); }
 
 /* ------------------------------------------------------------------ *
@@ -640,27 +659,22 @@ a { color: inherit; text-decoration: none; }
    savings come from type, which keeps every word rather than truncating
    the copy to make it fit. */
 @media (max-height: 760px) {
-  .intro__title { font-size: clamp(1.24rem, 5.5vw, 1.52rem); }
-  .intro__text { font-size: .87rem; line-height: 1.44; }
-  .link { padding: .82rem 1.05rem; }
-  .link__label { font-size: 1rem; }
-  .link__sub { font-size: .78rem; }
-  .brand__mark { width: min(14.5rem, 70%); }
+  .intro__title { font-size: clamp(1.42rem, 6vw, 1.72rem); }
+  .intro__text { font-size: .85rem; line-height: 1.42; }
+  .link { padding: .8rem 1rem; }
+  .link__label { font-size: 1.15rem; }
+  .link__sub { font-size: .76rem; }
+  .brand__mark { width: min(11.5rem, 56%); }
   .hero__in { padding-top: calc(1.15rem + env(safe-area-inset-top)); }
-  .mascot { width: clamp(3rem, 12.5vw, 3.8rem); margin-top: .55rem; }
-  .brand__kicker { margin-top: .28rem; font-size: .62rem; letter-spacing: .28em; }
 }
 @media (max-height: 620px) {
-  .intro__title { font-size: 1.16rem; }
-  .intro__text { font-size: .83rem; line-height: 1.42; }
-  .link { padding: .76rem 1rem; }
+  .intro__title { font-size: 1.34rem; }
+  .intro__text { font-size: .82rem; line-height: 1.4; }
+  .link { padding: .72rem .95rem; }
+  .link__label { font-size: 1.08rem; }
   .social { width: 2.8rem; height: 2.8rem; }
-  .brand__mark { width: min(13rem, 66%); }
+  .brand__mark { width: min(10.25rem, 50%); }
   .hero__in { padding-top: calc(1rem + env(safe-area-inset-top)); }
-  /* The mascot is decorative and already aria-hidden. On the most cramped
-     screens it is the one thing worth giving up to keep the page on a
-     single screen with all the words intact. */
-  .mascot { display: none; }
 }
 /* The shortest phones in a browser with full chrome. The @handle line goes
    — the two icons beside it already lead to the same accounts — and the
@@ -673,9 +687,20 @@ a { color: inherit; text-decoration: none; }
     --sp-major: 1rem;
   }
   .handle { display: none; }
-  .link { padding: .72rem 1rem; }
+  .link { padding: .68rem .95rem; }
   .social { width: 2.65rem; height: 2.65rem; }
-  .signoff { font-size: .84rem; }
+  .brand__mark { width: min(9.25rem, 46%); }
+  .signoff { font-size: .82rem; }
+  .signoff strong { font-size: .98rem; }
+}
+
+/* Narrow phones. The link rows' sub-lines are the first thing to wrap to
+   a second line here, which costs more height than the type is worth, so
+   the gutter and that line both come in a step. */
+@media (max-width: 360px) {
+  :root { --pad: .95rem; }
+  .link { gap: .72rem; }
+  .link__sub { font-size: .74rem; }
 }
 
 @media (min-width: 34rem) {

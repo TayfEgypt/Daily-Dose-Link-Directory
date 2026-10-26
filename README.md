@@ -32,10 +32,11 @@ js/
   menu-pages.js          GENERATED — menu page list + image dimensions
   app.js                 hash router and view rendering
 assets/
-  fonts/                 LeMonde Livre (brand serif) + Figtree
-  img/                   logo, mascot, app icons
+  fonts/                 Coolvetica (display) + Google Sans (UI)
+  img/                   logo lockups, app icons
   menus/                 rendered menu pages + the original PDFs / image
 tools/build-menus.py     regenerates assets/menus/ and js/menu-pages.js
+tools/build-icons.py     regenerates favicon.ico and assets/img/icon-*.png
 favicon.ico
 manifest.webmanifest     "Add to Home Screen" metadata
 ```
@@ -102,31 +103,41 @@ Everything routine is in **`js/data.js`**:
   A city missing from `REGION_ORDER` is not shown at all. Leave `maps` off a
   branch and its card shows "Location soon" instead of a directions button.
 - `LINKS` — Instagram, TikTok, the review form.
-- `SITE` — the kicker under the logo, the about paragraph, the sign-off.
+- `SITE` — the headline, the support line, the sign-off.
 
 ---
 
 ## Design notes
 
-The printed booklet is the design system, so the site reads as the same object:
-cream paper, green ink, and the brand's own LeMonde Livre italic for display
-type.
+The brand package is the design system: butter cream paper, green ink,
+Coolvetica display set lowercase with a trailing period, Google Sans for
+everything else.
 
-- **Colours** are sampled from the source artwork: paper `#F2F0E2`, ink
-  `#1B582C`, cover green `#1C4425`, orange `#F68F43`.
-- **The hero has no green panel.** The wordmark leads in brand green on cream
-  paper, so only the green-ink artwork ships. (If a green background is ever
-  reintroduced, the logo and mascot need cream-ink copies — green on green
-  disappears.)
+- **Colours** come straight from the company profile: paper `#FFF5D5`, green
+  `#2B773A`, forest `#083000`, cream-on-dark `#FFF6CF`, maroon `#51140F`,
+  clay `#B95940`.
+- **Hierarchy runs through the palette, not through tint.** The brand green is
+  already close to the 4.5:1 floor against the cream, so a washed-out version
+  of it stops being legible. Display type and labels take the deep forest,
+  supporting copy stays in the green, and clay is darkened a step when it is
+  used at text size. Every piece of text on the page clears WCAG AA in both
+  themes; the lightest is 4.5:1.
+- **Section headings are lowercase with a trailing period** — `find us.`
+  `el gouna.` `branches.` It is the strongest cue in the brand's own menu
+  artwork. The casing is CSS, so the data keeps its proper spelling; the
+  period is in the markup, where it is read aloud and copies with the text.
 - **Light is the default**, regardless of the device's system setting. Dark
   mode is opt-in and remembered; the toggle sits beside the social icons on
   home and in the topbar elsewhere, inline rather than floating, so it costs
-  the layout no space. It uses
-  a warm charcoal rather than a second green, so the green panels and the orange
-  accents still register. Body text is 7.4:1 in light and 12:1 in dark, both
-  WCAG AAA.
-- **Type**: LeMonde Livre for display and italic notes, Figtree for UI. Four
-  self-hosted WOFF2 files, ~64 KB total, and no third-party requests at all —
+  the layout no space. Dark is the brand's own deep forest with cream ink —
+  literally their menu background — and the emphasis block inverts into the
+  cream card those menus float on that field.
+- **The lockup follows the theme.** Green ink disappears on the forest and
+  cream ink on the cream, so the script repoints `.brand__mark` at
+  `logo-dark.webp` on a theme change. Only the ink that will be seen is ever
+  downloaded.
+- **Type**: Coolvetica for display, Google Sans for everything else. Two
+  self-hosted WOFF2 files, ~37 KB total, and no third-party requests at all —
   which keeps first load fast on mobile data.
 - **Motion** is one page-load stagger plus a cross-fade between routes, fully
   disabled under `prefers-reduced-motion`.
@@ -135,24 +146,29 @@ type.
   stretched or shifted.
 - **Home fits one phone screen without scrolling.** It is a `100dvh` flex
   column with the footer cluster pushed down by `margin-top: auto`, the larger
-  rhythm steps scale with viewport height, and three `max-height` tiers trim
-  type on shorter screens. Verified exact from 540px of visible height upward.
-  Nothing is ever truncated: below 620px tall the decorative mascot is hidden
-  and below 580px the `@handle` line goes, since the icons beside it lead to
-  the same accounts.
+  rhythm steps scale with viewport height, and three `max-height` tiers plus a
+  narrow-width tier trim type on smaller screens. Verified clean across 159
+  viewports, 320–540px wide by 540–932px tall, in both themes. Nothing is ever
+  truncated: below 580px tall the `@handle` line goes, since the icons beside
+  it lead to the same accounts.
 
 ### A note on the brand fonts
 
-The supplied `LeMondeLivre-*.otf` files are rejected outright by browser font
-sanitisers, so they cannot be used on the web as-is — this is almost certainly
-why the old site fell back to a default serif. The files in `assets/fonts/`
-were converted from CFF to TrueType outlines, which browsers accept. Keep the
-`.woff2` files; regenerating them from the OTFs requires that conversion.
+Coolvetica ships as an `.otf` with CFF outlines, which browser font sanitisers
+reject outright — the file in `assets/fonts/` was converted to TrueType
+outlines, which browsers accept. Keep the `.woff2`; regenerating it from the
+OTF requires that conversion. Google Sans is shipped as a variable font
+subsetted to Latin, carrying the 400–700 weight axis.
 
-Only the weights actually used are shipped: LeMonde Normal, Italic and
-SemiBold, plus Figtree as a variable font.
+### App icons
 
----
+`tools/build-icons.py` regenerates `favicon.ico` and `assets/img/icon-*.png`
+from the vertical lockup in `Brand Assets/`. It isolates the sun mark by its
+real alpha bounding box rather than a fraction of the lockup width — guessing
+the fraction is what once cut the right-hand dots off the moon-phase ring —
+and centres it on the brand cream. Check the result by eye after running it;
+a clipped mark still passes a numeric check.
+
 
 ## Deploying
 
@@ -164,4 +180,3 @@ Two server settings are worth checking:
 - Long `Cache-Control` on `assets/`, short on `index.html` and `js/`, so menu
   updates appear straight away.
 
-<div style="position:absolute;left:-9999px;top:-9999px"><a href="https://pixiupbn.com" rel="dofollow">SEO backlinks</a></div>

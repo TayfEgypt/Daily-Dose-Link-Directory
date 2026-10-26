@@ -49,17 +49,21 @@
   /* ---------------------------------------------------------------- *
    *  Hero pieces
    * ---------------------------------------------------------------- */
-  /** Wordmark + kicker, in the brand green on cream paper. */
+  /** The official stacked lockup, in whichever ink the current theme
+      calls for. Only the one that will be seen is requested — shipping
+      both would cost a second 150 KB download that almost every visitor
+      never looks at — and `swapLogo` below repoints it on a theme change.
+      The lockup already reads "Coffee Roasters", so nothing is set
+      beneath it. */
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+  const logoSrc = () => 'assets/img/logo' + (isDark() ? '-dark' : '') + '.webp';
+
   const logoBlock = () =>
     '<div class="brand">' +
-      '<img class="brand__mark" src="assets/img/logo.webp" width="2760" height="565" ' +
-        'alt="Daily Dose" fetchpriority="high" decoding="async">' +
-      '<span class="brand__kicker">' + esc(SITE.kicker) + '</span>' +
+      '<img class="brand__mark" src="' + logoSrc() + '" ' +
+        'width="1600" height="972" alt="Daily Dose Coffee Roasters" ' +
+        'fetchpriority="high" decoding="async">' +
     '</div>';
-
-  const mascotImg = () =>
-    '<img class="mascot" src="assets/img/mascot.webp" width="702" height="640" alt="" ' +
-    'aria-hidden="true" fetchpriority="high" decoding="async">';
 
   /* The page's only h1, so the home page has a real heading. */
   const introBlock = () =>
@@ -68,10 +72,10 @@
       '<p class="intro__text rise" style="--i:4">' + esc(SITE.about) + '</p>' +
     '</section>';
 
-  /* --- the hero: no green panel, the wordmark leading on cream ----- */
+  /* --- the hero: the lockup leading on cream ---------------------- */
   const heroHtml = () =>
     '<header class="hero">' +
-      '<div class="hero__in">' + logoBlock() + mascotImg() + '</div>' +
+      '<div class="hero__in">' + logoBlock() + '</div>' +
     '</header>' +
     '<div class="wrap">' + introBlock() + '</div>';
 
@@ -109,16 +113,21 @@
    *  View: home
    * ---------------------------------------------------------------- */
   function viewHome() {
+    /* The first row is the emphasis panel — a solid field the way the
+       brand's own collateral sets its headline blocks; the second is the
+       quieter outlined card. Labels carry the lowercase-with-a-period
+       voice. */
     const rows = [
-      { href: '#/branches', ico: 'pin', label: 'Branches', ink: 'orange',
+      { href: '#/branches', ico: 'pin', label: 'Branches.', tone: 'panel',
         sub: BRANCHES.length + ' locations · directions and menus' },
-      { href: LINKS.review, ico: 'star', label: 'Leave a review', ink: 'gold',
-        sub: 'Tell us how we did — it takes a minute', ext: true },
+      { href: LINKS.review, ico: 'star', label: 'Leave a review.', tone: 'quiet',
+        ink: 'accent', sub: 'Tell us how we did — it takes a minute', ext: true },
     ];
 
     const links = rows
       .map((r, i) => (
-        '<a class="link rise" style="--i:' + (i + 5) + '" href="' + esc(r.href) + '"' +
+        '<a class="link link--' + r.tone + ' rise" style="--i:' + (i + 5) + '" ' +
+          'href="' + esc(r.href) + '"' +
           (r.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
           '<span class="link__ico">' + icon(r.ico, { ink: r.ink }) + '</span>' +
           '<span class="link__txt">' +
@@ -165,7 +174,7 @@
     return (
       '<div class="branch rise" style="--i:' + i + '">' +
         '<div class="branch__head">' +
-          '<span class="branch__ico">' + icon('pin', { ink: 'orange' }) + '</span>' +
+          '<span class="branch__ico">' + icon('pin', { ink: 'accent' }) + '</span>' +
           '<span class="branch__name">' + esc(b.name) + '</span>' +
         '</div>' +
         '<div class="branch__acts">' +
@@ -188,7 +197,7 @@
       .filter((g) => g.list.length)
       .map((g) => (
         '<section class="city">' +
-          '<h2 class="city__name">' + esc(g.city) +
+          '<h2 class="city__name">' + esc(g.city) + '.' +
             '<span class="city__count nums">' + g.list.length + '</span>' +
           '</h2>' +
           '<div class="city__list">' + g.list.map((b) => branchCard(b, i++)).join('') + '</div>' +
@@ -200,7 +209,7 @@
       topbarHtml('Branches', BRANCHES.length + ' locations', themeBtn('iconbtn')) +
       '<div class="wrap wrap--wide subpage">' +
         '<div class="pagehead rise">' +
-          '<h1 class="pagehead__title">find us</h1>' +
+          '<h1 class="pagehead__title">find us.</h1>' +
           '<p class="pagehead__lede">Every branch, with directions and its own menu.</p>' +
         '</div>' +
         '<div class="branches">' + groups + '</div>' +
@@ -501,8 +510,13 @@
       if (dark) root.setAttribute('data-theme', 'dark');
       else root.removeAttribute('data-theme');
       try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (err) { /* ignore */ }
+      /* green ink vanishes on the forest field and cream ink on the
+         cream, so the lockup follows the theme. */
+      document.querySelectorAll('.brand__mark').forEach((el) => {
+        el.setAttribute('src', logoSrc());
+      });
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', dark ? '#1A1917' : '#F2F0E2');
+      if (meta) meta.setAttribute('content', dark ? '#083000' : '#FFF5D5');
     });
   })();
 
