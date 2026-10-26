@@ -49,19 +49,24 @@
   /* ---------------------------------------------------------------- *
    *  Hero pieces
    * ---------------------------------------------------------------- */
-  /** The official stacked lockup, in whichever ink the current theme
-      calls for. Only the one that will be seen is requested — shipping
-      both would cost a second 150 KB download that almost every visitor
-      never looks at — and `swapLogo` below repoints it on a theme change.
-      The lockup already reads "Coffee Roasters", so nothing is set
-      beneath it. */
+  /** The official horizontal lockup, in whichever ink the current theme
+      calls for. Horizontal rather than stacked because the home page has
+      to fit one screen: at column width this costs ~75px of height where
+      the stacked lockup costs ~159px, and since it never has to be shrunk
+      to buy that height back, it renders the wordmark LARGER on a short
+      phone, not smaller.
+
+      Only the ink that will be seen is requested — shipping both would
+      cost a second download almost every visitor never looks at — and the
+      theme handler below repoints it on a change. The lockup already
+      reads "Coffee Roasters", so nothing is set beneath it. */
   const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
-  const logoSrc = () => 'assets/img/logo' + (isDark() ? '-dark' : '') + '.webp';
+  const logoSrc = () => 'assets/img/logo-wide' + (isDark() ? '-dark' : '') + '.webp';
 
   const logoBlock = () =>
     '<div class="brand">' +
       '<img class="brand__mark" src="' + logoSrc() + '" ' +
-        'width="1600" height="972" alt="Daily Dose Coffee Roasters" ' +
+        'width="1200" height="257" alt="Daily Dose Coffee Roasters" ' +
         'fetchpriority="high" decoding="async">' +
     '</div>';
 

@@ -132,10 +132,16 @@ everything else.
   the layout no space. Dark is the brand's own deep forest with cream ink —
   literally their menu background — and the emphasis block inverts into the
   cream card those menus float on that field.
+- **The hero uses the horizontal lockup**, not the stacked one. At column
+  width it costs ~75px of height where the stacked lockup costs ~159px, and
+  because it never has to be shrunk to buy that height back it renders the
+  wordmark *larger* on a short phone, not smaller. The trade is that the
+  moon-phase mark reads smaller; it carries the brand at full size on the app
+  icon and favicon instead.
 - **The lockup follows the theme.** Green ink disappears on the forest and
   cream ink on the cream, so the script repoints `.brand__mark` at
-  `logo-dark.webp` on a theme change. Only the ink that will be seen is ever
-  downloaded.
+  `logo-wide-dark.webp` on a theme change. Only the ink that will be seen is
+  ever downloaded.
 - **Type**: Coolvetica for display, Google Sans for everything else. Two
   self-hosted WOFF2 files, ~37 KB total, and no third-party requests at all —
   which keeps first load fast on mobile data.
@@ -147,10 +153,18 @@ everything else.
 - **Home fits one phone screen without scrolling.** It is a `100dvh` flex
   column with the footer cluster pushed down by `margin-top: auto`, the larger
   rhythm steps scale with viewport height, and three `max-height` tiers plus a
-  narrow-width tier trim type on smaller screens. Verified clean across 159
-  viewports, 320–540px wide by 540–932px tall, in both themes. Nothing is ever
-  truncated: below 580px tall the `@handle` line goes, since the icons beside
-  it lead to the same accounts.
+  narrow-width tier trim type on smaller screens. Verified clean across 225
+  viewports, 320–540px wide by 540–1024px tall, in both themes, including at
+  every tier boundary. Nothing is ever truncated: below 544px tall — shorter
+  than any phone tested — the `@handle` line goes, since the icons beside it
+  lead to the same accounts.
+- **Tall screens are handled fluidly, not with a tier.** Because the column is
+  a fixed set of blocks in a `100dvh` box, height the content does not claim
+  collects as one gap above the footer. The rhythm steps and the hero's top
+  padding scale with `vh` to absorb some of it. A hard `min-height` tier was
+  tried first and overflowed by up to 77px right at its own threshold, where
+  the step it added exceeded the slack available — a fluid value cannot do
+  that.
 
 ### A note on the brand fonts
 

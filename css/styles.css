@@ -71,9 +71,9 @@
      the full breathing room. */
   --sp-tight:   .5rem;                          /* inside a block */
   --sp-related: clamp(.5rem, 1.1vh, .9rem);     /* items that belong together */
-  --sp-block:   clamp(1rem, 2.2vh, 1.7rem);     /* between blocks */
-  --sp-section: clamp(1.15rem, 3vh, 2.5rem);    /* between sections */
-  --sp-major:   clamp(1.35rem, 3.6vh, 3rem);    /* before the footer */
+  --sp-block:   clamp(1rem, 2.9vh, 2.2rem);     /* between blocks */
+  --sp-section: clamp(1.15rem, 3.9vh, 3.2rem);  /* between sections */
+  --sp-major:   clamp(1.35rem, 4.8vh, 4.2rem);  /* before the footer */
 
   --pad: 1.15rem;
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -216,7 +216,7 @@ a { color: inherit; text-decoration: none; }
   width: 100%; max-width: var(--col);
   margin-inline: auto;
   padding-inline: var(--pad);
-  padding-top: calc(2.4rem + env(safe-area-inset-top));
+  padding-top: calc(clamp(2.4rem, 6vh, 5rem) + env(safe-area-inset-top));
   text-align: center;
 }
 
@@ -225,9 +225,12 @@ a { color: inherit; text-decoration: none; }
 .brand {
   display: flex; flex-direction: column; align-items: center;
 }
-/* The stacked lockup already carries "Coffee Roasters", so nothing is
-   set beneath it. */
-.brand__mark { width: min(17rem, 74%); }
+/* The lockup already carries "Coffee Roasters", so nothing is set
+   beneath it. It runs to the column width because the horizontal
+   proportions make that cheap in height — a little under, so the
+   artwork, which is trimmed tight to its own edges, is not flush with
+   the gutters. The cap keeps it from stretching on a tablet. */
+.brand__mark { width: min(21rem, 94%); }
 
 /* ------------------------------------------------------------------ *
    6. Shell
@@ -664,7 +667,6 @@ a { color: inherit; text-decoration: none; }
   .link { padding: .8rem 1rem; }
   .link__label { font-size: 1.15rem; }
   .link__sub { font-size: .76rem; }
-  .brand__mark { width: min(11.5rem, 56%); }
   .hero__in { padding-top: calc(1.15rem + env(safe-area-inset-top)); }
 }
 @media (max-height: 620px) {
@@ -673,12 +675,11 @@ a { color: inherit; text-decoration: none; }
   .link { padding: .72rem .95rem; }
   .link__label { font-size: 1.08rem; }
   .social { width: 2.8rem; height: 2.8rem; }
-  .brand__mark { width: min(10.25rem, 50%); }
   .hero__in { padding-top: calc(1rem + env(safe-area-inset-top)); }
 }
-/* The shortest phones in a browser with full chrome. The @handle line goes
-   — the two icons beside it already lead to the same accounts — and the
-   rhythm minimums drop. Every word of the copy still survives. */
+/* The shortest phones in a browser with full chrome: the rhythm drops to
+   fixed minimums and the remaining furniture shrinks a step. Every word
+   of the copy still survives. */
 @media (max-height: 580px) {
   :root {
     --sp-related: .4rem;
@@ -686,12 +687,18 @@ a { color: inherit; text-decoration: none; }
     --sp-section: .95rem;
     --sp-major: 1rem;
   }
-  .handle { display: none; }
   .link { padding: .68rem .95rem; }
   .social { width: 2.65rem; height: 2.65rem; }
-  .brand__mark { width: min(9.25rem, 46%); }
   .signoff { font-size: .82rem; }
   .signoff strong { font-size: .98rem; }
+}
+/* Last resort, and the only thing the page ever gives up: the @handle
+   line, since the two icons beside it lead to the same accounts. The
+   horizontal lockup freed enough height that this now only bites below
+   544px of visible page — shorter than any phone the page was verified
+   against — where it used to go at 580px. */
+@media (max-height: 543px) {
+  .handle { display: none; }
 }
 
 /* Narrow phones. The link rows' sub-lines are the first thing to wrap to
