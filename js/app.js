@@ -84,6 +84,7 @@
     'hand-mug': { w: 324, h: 386 },
     'jug': { w: 350, h: 284 },
     'cup-togo': { w: 233, h: 324 },
+    'matcha-bowl': { w: 197, h: 203 },
   };
 
   /* ink: 'auto'   follows the page
@@ -118,7 +119,9 @@
   /* --- the hero: the lockup leading on cream ---------------------- */
   const heroHtml = () =>
     '<header class="hero">' +
-      '<div class="hero__in">' + logoBlock() + '</div>' +
+      '<div class="hero__in">' +
+        artImg('hero__art', 'matcha-bowl', 'auto') + logoBlock() +
+      '</div>' +
     '</header>' +
     '<div class="wrap">' + introBlock() + '</div>';
 
@@ -162,6 +165,7 @@
        voice. */
     const rows = [
       { href: '#/branches', ico: 'pin', label: 'Branches.', tone: 'panel',
+        art: 'cup-togo',
         sub: BRANCHES.length + ' locations · directions and menus' },
       { href: LINKS.review, ico: 'star', label: 'Leave a review.', tone: 'quiet',
         ink: 'accent', sub: 'Tell us how we did — it takes a minute', ext: true },
@@ -172,12 +176,13 @@
         '<a class="link link--' + r.tone + ' rise" style="--i:' + (i + 5) + '" ' +
           'href="' + esc(r.href) + '"' +
           (r.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+          (r.art ? artImg('link__art', r.art, 'invert') : '') +
           '<span class="link__ico">' + icon(r.ico, { ink: r.ink }) + '</span>' +
           '<span class="link__txt">' +
             '<span class="link__label">' + esc(r.label) + '</span>' +
             '<span class="link__sub">' + esc(r.sub) + '</span>' +
           '</span>' +
-          '<span class="link__go">' + icon('arrow', { sw: 2 }) + '</span>' +
+          (r.art ? '' : '<span class="link__go">' + icon('arrow', { sw: 2 }) + '</span>') +
         '</a>'
       ))
       .join('');
@@ -262,8 +267,8 @@
         '<div class="pagehead rise">' +
           '<h1 class="pagehead__title">find us.</h1>' +
           '<p class="pagehead__lede">Growing closer to wherever you are.</p>' +
-          '<img class="pagehead__art" data-art="cup-togo" src="' + artSrc('cup-togo') + '" ' +
-            'width="233" height="324" alt="" aria-hidden="true" decoding="async">' +
+          '<img class="pagehead__art" data-art="hand-mug" src="' + artSrc('hand-mug') + '" ' +
+            'width="324" height="386" alt="" aria-hidden="true" decoding="async">' +
         '</div>' +
         '<div class="branches">' + groups + '</div>' +
       '</div>'
