@@ -282,7 +282,6 @@ a { color: inherit; text-decoration: none; }
   border: 1.5px solid transparent;
   border-radius: var(--r);
   text-align: left; isolation: isolate;
-  overflow: hidden;                 /* the art is cropped by the block */
   transition: border-color .3s var(--ease), background-color .3s var(--ease),
               color .3s var(--ease), transform .18s var(--ease),
               box-shadow .3s var(--ease);
@@ -334,18 +333,6 @@ a { color: inherit; text-decoration: none; }
 .link__go svg { width: 100%; height: 100%; }
 .link:hover .link__go, .link:focus-visible .link__go { transform: translateX(.28rem); opacity: 1; }
 
-/* One drawing, set large and run off the edge of the block, the way the
-   packaging does it — not a row of small ones. It sits behind the text,
-   which keeps a gutter clear of it. */
-.link__art {
-  position: absolute;
-  right: -1.1rem; bottom: -1.5rem;
-  z-index: -1;
-  width: auto; height: 7.4rem;
-  transform: rotate(-6deg);
-  pointer-events: none;
-}
-.link--panel .link__txt { padding-right: 3.6rem; }
 
 
 /* ------------------------------------------------------------------ *
@@ -370,13 +357,18 @@ a { color: inherit; text-decoration: none; }
   color: var(--band-fg);
 }
 .home__foot .wrap { max-width: var(--col); }
+/* The block is laid out the way the bags are: a column of type on the
+   left, one drawing on the right at a size the block has to crop. The
+   column keeps a gutter the art never crosses, so nothing is read
+   through anything else. */
+.home__foot .wrap { padding-right: calc(var(--pad) + 6.5rem); }
+.home__foot .socials { justify-content: flex-start; }
+.home__foot .handle, .home__foot .signoff { text-align: left; }
 .home__foot-art {
   position: absolute;
-  right: -1.6rem; bottom: -2.2rem;
-  z-index: -1;
-  width: auto; height: clamp(5rem, 15vh, 8.5rem);
+  right: -1.4rem; bottom: -1.8rem;
+  width: auto; height: clamp(6rem, 17vh, 9.5rem);
   transform: rotate(-8deg);
-  opacity: .5;
   pointer-events: none;
 }
 /* the block's own ink, independent of the page theme */

@@ -162,7 +162,6 @@
        voice. */
     const rows = [
       { href: '#/branches', ico: 'pin', label: 'Branches.', tone: 'panel',
-        art: 'hand-mug',
         sub: BRANCHES.length + ' locations · directions and menus' },
       { href: LINKS.review, ico: 'star', label: 'Leave a review.', tone: 'quiet',
         ink: 'accent', sub: 'Tell us how we did — it takes a minute', ext: true },
@@ -173,7 +172,6 @@
         '<a class="link link--' + r.tone + ' rise" style="--i:' + (i + 5) + '" ' +
           'href="' + esc(r.href) + '"' +
           (r.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-          (r.art ? artImg('link__art', r.art, 'invert') : '') +
           '<span class="link__ico">' + icon(r.ico, { ink: r.ink }) + '</span>' +
           '<span class="link__txt">' +
             '<span class="link__label">' + esc(r.label) + '</span>' +

@@ -127,10 +127,13 @@ everything else.
   inverted for a block whose field is the opposite of the page, or always
   cream for a block that is dark in both themes.
 - **One drawing per block, cropped by the block.** This is how the bags,
-  the butter paper and the posters use them: a colour field, cream display
-  type, and a single illustration set large and running off the edge. A row
-  of small ones reads as clipart and is not the brand's language — that was
-  tried first and rejected in review.
+  the butter paper and the posters use them: a colour field, cream type in
+  a column, and a single illustration set large and running off the edge.
+  Two things were tried first and rejected: a row of small drawings, which
+  reads as clipart, and a drawing on the link rows, which at ~97px tall are
+  not block-shaped enough to crop one without fighting the arrow and
+  wrapping the label. The footer block is the only element on the home page
+  with the proportions for it, so that is where it lives.
 - **Hierarchy runs through the palette, not through tint.** The brand green is
   already close to the 4.5:1 floor against the cream, so a washed-out version
   of it stops being legible. Display type and labels take the deep forest,
