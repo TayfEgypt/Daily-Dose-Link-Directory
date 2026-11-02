@@ -84,7 +84,8 @@
     'hand-mug': { w: 324, h: 386 },
     'jug': { w: 350, h: 284 },
     'cup-togo': { w: 233, h: 324 },
-    'matcha-bowl': { w: 197, h: 203 },
+    'croissant': { w: 168, h: 185 },
+    'pancakes': { w: 339, h: 176 },
   };
 
   /* ink: 'auto'   follows the page
@@ -120,7 +121,7 @@
   const heroHtml = () =>
     '<header class="hero">' +
       '<div class="hero__in">' +
-        artImg('hero__art', 'matcha-bowl', 'auto') + logoBlock() +
+        artImg('hero__art', 'pancakes', 'auto') + logoBlock() +
       '</div>' +
     '</header>' +
     '<div class="wrap">' + introBlock() + '</div>';
@@ -165,7 +166,7 @@
        voice. */
     const rows = [
       { href: '#/branches', ico: 'pin', label: 'Branches.', tone: 'panel',
-        art: 'cup-togo',
+        art: 'croissant',
         sub: BRANCHES.length + ' locations · directions and menus' },
       { href: LINKS.review, ico: 'star', label: 'Leave a review.', tone: 'quiet',
         ink: 'accent', sub: 'Tell us how we did — it takes a minute', ext: true },
@@ -267,8 +268,8 @@
         '<div class="pagehead rise">' +
           '<h1 class="pagehead__title">find us.</h1>' +
           '<p class="pagehead__lede">Growing closer to wherever you are.</p>' +
-          '<img class="pagehead__art" data-art="hand-mug" src="' + artSrc('hand-mug') + '" ' +
-            'width="324" height="386" alt="" aria-hidden="true" decoding="async">' +
+          '<img class="pagehead__art" data-art="cup-togo" src="' + artSrc('cup-togo') + '" ' +
+            'width="233" height="324" alt="" aria-hidden="true" decoding="async">' +
         '</div>' +
         '<div class="branches">' + groups + '</div>' +
       '</div>'

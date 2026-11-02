@@ -177,11 +177,13 @@ everything else.
   footer block. Nothing is ever truncated:
   below 553px tall — shorter than any phone tested — the `@handle` line goes,
   since the icons beside it lead to the same accounts.
-- **The column spreads rather than pools.** Free height is split between two
-  auto margins instead of collecting into one gap above the footer, which is
-  what the owners flagged as an awkward hole on a tall screen. The footer is
-  a full-bleed block rather than loose text, so whatever height is left reads
-  as that block's margin instead of as a hole.
+- **The column has one rhythm.** `.home` sets a `gap` as the floor every
+  gap keeps and `justify-content: space-between` shares the leftover height
+  equally between the three of them, so the hero, the headline, the links
+  and the footer sit an even distance apart at any height. Auto margins were
+  tried first and pooled the slack into two large gaps and one tight one,
+  which read as uneven. The footer is a full-bleed block rather than loose
+  text, so whatever height is left reads as that block's margin.
 - **Tall screens are handled fluidly, not with a tier.** Because the column is
   a fixed set of blocks in a `100dvh` box, height the content does not claim
   collects as one gap above the footer. The rhythm steps and the hero's top

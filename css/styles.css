@@ -183,16 +183,17 @@ a { color: inherit; text-decoration: none; }
 .home {
   min-height: 100dvh;
   display: flex; flex-direction: column;
+  /* One rhythm for the whole column: `gap` is the floor every gap keeps,
+     and space-between shares whatever height is left equally between the
+     three of them. Two auto margins used to pool the slack into two big
+     gaps and leave the third tight, which is what read as uneven. */
+  gap: var(--sp-section);
+  justify-content: space-between;
   /* no bottom padding: the footer block is full-bleed and runs to the
      bottom edge, carrying the safe-area inset in its own padding. Any
      padding here paints as a strip of page under the block. */
 }
-/* Free height is split between two auto margins rather than collected
-   into one gap above the footer, so a tall screen spreads the column
-   instead of leaving a hole. The padding is the floor each gap keeps
-   once there is no free space left to share. */
-.home__links { padding-top: var(--sp-section); margin-top: auto; }
-.home__foot { margin-top: auto; }
+.home__foot { margin-top: 0; }
 
 /* Sub-pages keep their own bottom breathing room. */
 .subpage { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
@@ -222,7 +223,7 @@ a { color: inherit; text-decoration: none; }
 /* ------------------------------------------------------------------ *
    5. Hero — the official lockup, leading on cream
  * ------------------------------------------------------------------ */
-.hero { position: relative; isolation: isolate; overflow: hidden; margin-bottom: var(--sp-section); }
+.hero { position: relative; isolation: isolate; overflow: hidden; }
 
 /* A sticker in the empty band above the lockup, cropped the way the
    packaging crops its drawings. It hangs off the column, not the viewport,
@@ -233,10 +234,10 @@ a { color: inherit; text-decoration: none; }
    the lockup. */
 .hero__art {
   position: absolute;
-  top: -1.5rem; right: -1.3rem;
+  top: -.5rem; right: -1rem;
   z-index: -1;
-  width: auto; height: 4.2rem;
-  transform: rotate(14deg);
+  width: auto; height: 3.6rem;
+  transform: rotate(10deg);
   pointer-events: none;
 }
 @media (max-height: 700px), (max-width: 359px) {
@@ -317,19 +318,19 @@ a { color: inherit; text-decoration: none; }
   background: var(--panel); color: var(--panel-fg);
   box-shadow: 0 .7rem 1.6rem -1.1rem var(--shadow);
 }
-/* Given block proportions so one drawing can be set large in it and
-   cropped, rather than squeezed beside the label. The row drops its arrow
-   when it carries art: both are cream on the same field, and the drawing
-   wins the corner. */
-.link--panel { padding-block: var(--sp-block); min-height: 7.2rem; }
-.link--panel .link__txt { padding-right: 4rem; }
+/* The row keeps the same height as its neighbour — one of the two being
+   taller read as a mistake — and the drawing is sized to sit inside it
+   rather than being cropped down to an unreadable fragment. The row drops
+   its arrow when it carries art: both are cream on the same field, and
+   the drawing wins the corner. */
+.link--panel .link__txt { padding-right: 4.2rem; }
 .link--panel .link__sub { color: color-mix(in srgb, var(--panel-fg) 74%, var(--panel)); }
 
 .link__art {
   position: absolute;
-  right: -2.2rem; bottom: -1.4rem;
-  width: auto; height: 8.2rem;
-  transform: rotate(-9deg);
+  right: -.5rem; bottom: -.5rem;
+  width: auto; height: 4.8rem;
+  transform: rotate(-7deg);
   pointer-events: none;
 }
 .link--panel:hover, .link--panel:focus-visible {
@@ -394,17 +395,13 @@ a { color: inherit; text-decoration: none; }
   color: var(--band-fg);
 }
 .home__foot .wrap { max-width: var(--col); }
-/* The block is laid out the way the bags are: a column of type on the
-   left, one drawing on the right at a size the block has to crop. The
-   column keeps a gutter the art never crosses, so nothing is read
-   through anything else. */
-.home__foot .wrap { padding-right: calc(var(--pad) + 6.5rem); }
-.home__foot .socials { justify-content: flex-start; }
-.home__foot .handle, .home__foot .signoff { text-align: left; }
+/* The type stays centred in the block and the drawing sits in the corner
+   it leaves free, sized so the longest centred line still clears it.
+   Nothing is read through anything else. */
 .home__foot-art {
   position: absolute;
-  right: -1.4rem; bottom: -1.8rem;
-  width: auto; height: clamp(6rem, 17vh, 9.5rem);
+  right: -2.4rem; bottom: -1.6rem;
+  width: auto; height: clamp(4rem, 10vh, 5.6rem);
   transform: rotate(-8deg);
   pointer-events: none;
 }
@@ -767,7 +764,6 @@ a { color: inherit; text-decoration: none; }
   .link__label { font-size: 1.15rem; }
   .link__sub { font-size: .76rem; }
   .hero__in { padding-top: calc(1.15rem + env(safe-area-inset-top)); }
-  .link--panel { min-height: 6.4rem; }
 }
 @media (max-height: 620px) {
   .intro__title { font-size: 1.34rem; }
@@ -776,11 +772,8 @@ a { color: inherit; text-decoration: none; }
   .link__label { font-size: 1.08rem; }
   .social { width: 2.8rem; height: 2.8rem; }
   .hero__in { padding-top: calc(1rem + env(safe-area-inset-top)); }
-  /* Below this height there isn't the room to hold block proportions, so
-     the panel goes back to being a row and crops its drawing tighter. */
-  .link--panel { min-height: 0; padding-block: .72rem; }
-  .link--panel .link__txt { padding-right: 3.4rem; }
-  .link__art { height: 5.2rem; right: -1.8rem; bottom: -1rem; }
+  .link--panel .link__txt { padding-right: 3.6rem; }
+  .link__art { height: 4rem; }
 }
 /* The shortest phones in a browser with full chrome: the rhythm drops to
    fixed minimums and the remaining furniture shrinks a step. Every word
