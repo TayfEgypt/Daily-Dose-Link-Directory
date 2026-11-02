@@ -121,9 +121,16 @@ everything else.
 - **Illustrations** are the brand's own line art, in `assets/img/illus/`.
   They exist nowhere as standalone files, so `tools/extract-illustrations.py`
   lifts them out of the Visual Identity deck as SVGs. Each ships in two
-  inks: the original near-black maroon, and a cream version for dark mode,
-  where the maroon is 1.0:1 against the forest background and would vanish.
-  The script writes both; `artSrc()` in `js/app.js` picks per theme.
+  inks: the original near-black maroon, and a cream version, since the
+  maroon is 1.0:1 against the forest field and would vanish on it.
+  `artImg()` in `js/app.js` picks the ink three ways — following the page,
+  inverted for a block whose field is the opposite of the page, or always
+  cream for a block that is dark in both themes.
+- **One drawing per block, cropped by the block.** This is how the bags,
+  the butter paper and the posters use them: a colour field, cream display
+  type, and a single illustration set large and running off the edge. A row
+  of small ones reads as clipart and is not the brand's language — that was
+  tried first and rejected in review.
 - **Hierarchy runs through the palette, not through tint.** The brand green is
   already close to the 4.5:1 floor against the cream, so a washed-out version
   of it stops being legible. Display type and labels take the deep forest,
@@ -161,15 +168,17 @@ everything else.
 - **Home fits one phone screen without scrolling.** It is a `100dvh` flex
   column with the footer cluster pushed down by `margin-top: auto`, the larger
   rhythm steps scale with viewport height, and four `max-height` tiers plus a
-  narrow-width tier trim type and the illustration row on smaller screens.
-  Verified clean across 197 viewports, 320–540px wide by 540–1024px tall, in
-  both themes, including at every tier boundary. Nothing is ever truncated:
+  narrow-width tier trim type on smaller screens. Verified clean across 105
+  viewports, 320–540px wide by 540–932px tall, in both themes, including at
+  every tier boundary, with no horizontal overflow from the full-bleed
+  footer block. Nothing is ever truncated:
   below 553px tall — shorter than any phone tested — the `@handle` line goes,
   since the icons beside it lead to the same accounts.
 - **The column spreads rather than pools.** Free height is split between two
-  auto margins (above the links, above the illustration row) instead of
-  collecting into one gap above the footer, which is what the owners flagged
-  as an awkward hole on a tall screen.
+  auto margins instead of collecting into one gap above the footer, which is
+  what the owners flagged as an awkward hole on a tall screen. The footer is
+  a full-bleed block rather than loose text, so whatever height is left reads
+  as that block's margin instead of as a hole.
 - **Tall screens are handled fluidly, not with a tier.** Because the column is
   a fixed set of blocks in a `100dvh` box, height the content does not claim
   collects as one gap above the footer. The rhythm steps and the hero's top

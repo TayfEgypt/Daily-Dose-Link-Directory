@@ -58,6 +58,8 @@
   --accent:   var(--clay);                               /* icons, display */
   --accent-ink: color-mix(in srgb, var(--clay) 75%, var(--maroon));  /* clay, at text size */
   --accent-deep: var(--maroon);
+  --band:      var(--maroon);   /* the footer block, dark in both themes */
+  --band-fg:   var(--cream);
   --rule:      color-mix(in srgb, var(--green) 24%, var(--paper));
   --rule-firm: color-mix(in srgb, var(--green) 72%, var(--paper));
   --shadow:    color-mix(in srgb, var(--forest) 20%, transparent);
@@ -188,7 +190,7 @@ a { color: inherit; text-decoration: none; }
    instead of leaving a hole. The padding is the floor each gap keeps
    once there is no free space left to share. */
 .home__links { padding-top: var(--sp-section); margin-top: auto; }
-.home__foot { padding-top: var(--sp-block); }
+.home__foot { margin-top: auto; }
 
 /* Sub-pages keep their own bottom breathing room. */
 .subpage { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
@@ -280,6 +282,7 @@ a { color: inherit; text-decoration: none; }
   border: 1.5px solid transparent;
   border-radius: var(--r);
   text-align: left; isolation: isolate;
+  overflow: hidden;                 /* the art is cropped by the block */
   transition: border-color .3s var(--ease), background-color .3s var(--ease),
               color .3s var(--ease), transform .18s var(--ease),
               box-shadow .3s var(--ease);
@@ -331,44 +334,60 @@ a { color: inherit; text-decoration: none; }
 .link__go svg { width: 100%; height: 100%; }
 .link:hover .link__go, .link:focus-visible .link__go { transform: translateX(.28rem); opacity: 1; }
 
-/* ------------------------------------------------------------------ *
-   7b. Illustration frieze
-   ------------------------------------------------------------------
-   The brand's own line art, stacked the way its menus and packaging
-   stack it: overlapping, each piece tipped a little, sizes uneven.
-   It sits directly on the footer cluster and takes the height the
-   column has spare, so the page fills the screen instead of leaving a
-   gap there. Purely decorative — aria-hidden in the markup.
- * ------------------------------------------------------------------ */
-.frieze {
-  --frieze-h: clamp(3.1rem, 9vh, 6rem);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-top: var(--sp-block);
-  /* half the usual gutter: the row is meant to run close to the edges,
-     the way the brand's blocks let the art bleed */
-  padding-inline: calc(var(--pad) * .5);
-  margin-top: auto;
+/* One drawing, set large and run off the edge of the block, the way the
+   packaging does it — not a row of small ones. It sits behind the text,
+   which keeps a gutter clear of it. */
+.link__art {
+  position: absolute;
+  right: -1.1rem; bottom: -1.5rem;
+  z-index: -1;
+  width: auto; height: 7.4rem;
+  transform: rotate(-6deg);
+  pointer-events: none;
 }
-.frieze__i {
-  flex: none;
-  width: auto;                       /* the attributes keep the ratio */
-  height: var(--frieze-h);
-  /* overlap, as a share of the row height so it tracks every tier */
-  margin-inline: calc(var(--frieze-h) * -.07);
-  transform: rotate(var(--rot, 0deg));
-  transform-origin: 50% 90%;
-}
-.frieze__i:nth-child(1) { --rot: -7deg; height: calc(var(--frieze-h) * .92); z-index: 1; }
-.frieze__i:nth-child(2) { --rot:  6deg; height: calc(var(--frieze-h) * .76); z-index: 3; }
-.frieze__i:nth-child(3) { --rot: -4deg; height: calc(var(--frieze-h) * .74); z-index: 2; }
-.frieze__i:nth-child(4) { --rot:  9deg; height: var(--frieze-h);             z-index: 4; }
-.frieze__i:nth-child(5) { --rot: -6deg; height: calc(var(--frieze-h) * .66); z-index: 1; }
+.link--panel .link__txt { padding-right: 3.6rem; }
+
 
 /* ------------------------------------------------------------------ *
-   8. Socials + sign-off
+   8. Footer block — socials + sign-off
+   ------------------------------------------------------------------
+   A full-bleed maroon field with cream type and one drawing running off
+   its edge: the same block the bags, the butter paper and the posters
+   are built from. It also gives the bottom of the page something to
+   stand on, so spare height reads as the block's own margin rather than
+   as a hole above the icons.
  * ------------------------------------------------------------------ */
+.home__foot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* break out of the column to the full viewport width */
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-block: var(--sp-block) calc(var(--sp-block) + env(safe-area-inset-bottom));
+  border-radius: var(--r) var(--r) 0 0;
+  background: var(--band);
+  color: var(--band-fg);
+}
+.home__foot .wrap { max-width: var(--col); }
+.home__foot-art {
+  position: absolute;
+  right: -1.6rem; bottom: -2.2rem;
+  z-index: -1;
+  width: auto; height: clamp(5rem, 15vh, 8.5rem);
+  transform: rotate(-8deg);
+  opacity: .5;
+  pointer-events: none;
+}
+/* the block's own ink, independent of the page theme */
+.home__foot .social { border-color: color-mix(in srgb, var(--band-fg) 46%, transparent); }
+.home__foot .social:hover, .home__foot .social:focus-visible {
+  background: var(--band-fg); color: var(--band); border-color: var(--band-fg);
+}
+.home__foot .handle { color: color-mix(in srgb, var(--band-fg) 72%, var(--band)); }
+.home__foot .signoff { color: color-mix(in srgb, var(--band-fg) 76%, var(--band)); }
+.home__foot .signoff strong { color: var(--band-fg); }
+
 .socials { display: flex; justify-content: center; gap: .7rem; }
 .social {
   display: grid; place-items: center;
@@ -719,7 +738,6 @@ a { color: inherit; text-decoration: none; }
   .link__label { font-size: 1.15rem; }
   .link__sub { font-size: .76rem; }
   .hero__in { padding-top: calc(1.15rem + env(safe-area-inset-top)); }
-  .frieze { --frieze-h: clamp(2.6rem, 6.9vh, 3.9rem); }
 }
 @media (max-height: 620px) {
   .intro__title { font-size: 1.34rem; }
@@ -728,10 +746,6 @@ a { color: inherit; text-decoration: none; }
   .link__label { font-size: 1.08rem; }
   .social { width: 2.8rem; height: 2.8rem; }
   .hero__in { padding-top: calc(1rem + env(safe-area-inset-top)); }
-  /* Keep the middle three rather than shrinking all five into specks:
-     below this height the row is barely taller than a line of text. */
-  .frieze { --frieze-h: 2.9rem; padding-top: var(--sp-related); }
-  .frieze__i:nth-child(1), .frieze__i:nth-child(5) { display: none; }
 }
 /* The shortest phones in a browser with full chrome: the rhythm drops to
    fixed minimums and the remaining furniture shrinks a step. Every word
@@ -743,7 +757,6 @@ a { color: inherit; text-decoration: none; }
     --sp-section: .95rem;
     --sp-major: 1rem;
   }
-  .frieze { --frieze-h: 2.4rem; }
   .link { padding: .68rem .95rem; }
   .social { width: 2.65rem; height: 2.65rem; }
   .signoff { font-size: .82rem; }

@@ -74,27 +74,39 @@
         'fetchpriority="high" decoding="async">' +
     '</div>';
 
-  /* The brand's own line art, pulled out of the identity deck by
-     tools/extract-illustrations.py. Decorative, so the row is hidden from
-     assistive tech; it also fills the space between the links and the
-     footer, which otherwise sat empty on a tall screen. Order is chosen
-     so the two blue pieces don't end up side by side. */
-  const FRIEZE = [
-    { src: 'jug', w: 350, h: 284 },
-    { src: 'matcha-bowl', w: 197, h: 203 },
-    { src: 'croissant', w: 168, h: 185 },
-    { src: 'cup-togo', w: 233, h: 324 },
-    { src: 'pancakes', w: 339, h: 176 },
-  ];
+  /* A piece of line art set large and allowed to run off the edge of the
+     block it sits in, which is how the packaging and the menus use these
+     drawings — one big drawing per block, cropped by the block, never a
+     row of small ones. `invert` is for blocks whose field is the opposite
+     of the page: art on the dark panel is cream while the page is cream,
+     and flips with it. */
+  const ART = {
+    'hand-mug': { w: 324, h: 386 },
+    'jug': { w: 350, h: 284 },
+    'cup-togo': { w: 233, h: 324 },
+  };
 
-  const friezeHtml = () =>
-    '<div class="frieze rise" style="--i:7" aria-hidden="true">' +
-      FRIEZE.map((f, i) => (
-        '<img class="frieze__i" style="--n:' + i + '" data-art="' + f.src + '" ' +
-          'src="' + artSrc(f.src) + '" ' +
-          'width="' + f.w + '" height="' + f.h + '" alt="" decoding="async">'
-      )).join('') +
-    '</div>';
+  /* ink: 'auto'   follows the page
+          'invert' for a block whose field is the opposite of the page
+          'cream'  for a block that is dark in both themes, so it never
+                   swaps and needs no data attribute */
+  const artImg = (cls, name, ink) => {
+    const a = ART[name];
+    let src, attr;
+    if (ink === 'cream') {
+      src = 'assets/img/illus/' + name + '-dark.svg';
+      attr = '';
+    } else if (ink === 'invert') {
+      src = 'assets/img/illus/' + name + (isDark() ? '' : '-dark') + '.svg';
+      attr = 'data-art-invert="' + name + '" ';
+    } else {
+      src = artSrc(name);
+      attr = 'data-art="' + name + '" ';
+    }
+    return '<img class="' + cls + '" ' + attr +
+      'src="' + src + '" width="' + a.w + '" height="' + a.h + '" ' +
+      'alt="" aria-hidden="true" decoding="async">';
+  };
 
   /* The page's only h1, so the home page has a real heading. */
   const introBlock = () =>
@@ -150,6 +162,7 @@
        voice. */
     const rows = [
       { href: '#/branches', ico: 'pin', label: 'Branches.', tone: 'panel',
+        art: 'hand-mug',
         sub: BRANCHES.length + ' locations · directions and menus' },
       { href: LINKS.review, ico: 'star', label: 'Leave a review.', tone: 'quiet',
         ink: 'accent', sub: 'Tell us how we did — it takes a minute', ext: true },
@@ -160,6 +173,7 @@
         '<a class="link link--' + r.tone + ' rise" style="--i:' + (i + 5) + '" ' +
           'href="' + esc(r.href) + '"' +
           (r.ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+          (r.art ? artImg('link__art', r.art, 'invert') : '') +
           '<span class="link__ico">' + icon(r.ico, { ink: r.ink }) + '</span>' +
           '<span class="link__txt">' +
             '<span class="link__label">' + esc(r.label) + '</span>' +
@@ -180,20 +194,27 @@
         '<div class="wrap home__links">' +
           '<nav class="links stack" aria-label="Main links">' + links + '</nav>' +
         '</div>' +
-        friezeHtml() +
-        '<div class="wrap home__foot">' +
-          '<div class="socials rise" style="--i:8">' +
-            '<a class="social" href="' + esc(LINKS.instagram) + '" target="_blank" ' +
-              'rel="noopener noreferrer" aria-label="Instagram">' + SOCIAL.instagram + '</a>' +
-            '<a class="social" href="' + esc(LINKS.tiktok) + '" target="_blank" ' +
-              'rel="noopener noreferrer" aria-label="TikTok">' + SOCIAL.tiktok + '</a>' +
-            themeBtn('social') +
+        /* The footer is a full-bleed maroon block, the way the packaging
+           and the posters set a block: deep field, cream type, one big
+           drawing running off the edge. It also anchors the bottom of the
+           page, so the height the column has spare stops reading as a
+           hole above the social icons. */
+        '<div class="home__foot">' +
+          artImg('home__foot-art', 'jug', 'cream') +
+          '<div class="wrap">' +
+            '<div class="socials rise" style="--i:8">' +
+              '<a class="social" href="' + esc(LINKS.instagram) + '" target="_blank" ' +
+                'rel="noopener noreferrer" aria-label="Instagram">' + SOCIAL.instagram + '</a>' +
+              '<a class="social" href="' + esc(LINKS.tiktok) + '" target="_blank" ' +
+                'rel="noopener noreferrer" aria-label="TikTok">' + SOCIAL.tiktok + '</a>' +
+              themeBtn('social') +
+            '</div>' +
+            '<p class="handle rise" style="--i:9">' + esc(LINKS.handle) + '</p>' +
+            '<footer class="signoff rise" style="--i:10">' +
+              '<strong>' + esc(SITE.signoff[0]) + '</strong>' +
+              esc(SITE.signoff[1]) +
+            '</footer>' +
           '</div>' +
-          '<p class="handle rise" style="--i:9">' + esc(LINKS.handle) + '</p>' +
-          '<footer class="signoff rise" style="--i:10">' +
-            '<strong>' + esc(SITE.signoff[0]) + '</strong>' +
-            esc(SITE.signoff[1]) +
-          '</footer>' +
         '</div>' +
       '</div>'
     );
@@ -551,6 +572,12 @@
       });
       document.querySelectorAll('[data-art]').forEach((el) => {
         el.setAttribute('src', artSrc(el.dataset.art));
+      });
+      /* art on a block whose field is the opposite of the page */
+      document.querySelectorAll('[data-art-invert]').forEach((el) => {
+        const n = el.getAttribute('data-art-invert');
+        el.setAttribute('src',
+          'assets/img/illus/' + n + (dark ? '' : '-dark') + '.svg');
       });
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', dark ? '#083000' : '#FFF5D5');
