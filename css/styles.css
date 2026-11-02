@@ -60,6 +60,8 @@
   --accent-deep: var(--maroon);
   --band:      var(--maroon);   /* the footer block, dark in both themes */
   --band-fg:   var(--cream);
+  --hero-bg:   var(--forest);   /* the hero block, dark in both themes */
+  --hero-fg:   var(--cream);
   --rule:      color-mix(in srgb, var(--green) 24%, var(--paper));
   --rule-firm: color-mix(in srgb, var(--green) 72%, var(--paper));
   --shadow:    color-mix(in srgb, var(--forest) 20%, transparent);
@@ -99,6 +101,7 @@
   --accent:    #D97C62;                /* clay, lifted to clear the dark field */
   --accent-ink: #D97C62;
   --accent-deep: #E8A48C;
+  --hero-bg:   #0E3D06;         /* lifted off the page's own forest */
   --rule:      color-mix(in srgb, var(--cream) 22%, var(--forest));
   --rule-firm: color-mix(in srgb, var(--cream) 46%, var(--forest));
   --shadow:    rgba(0, 0, 0, .5);
@@ -223,21 +226,29 @@ a { color: inherit; text-decoration: none; }
 /* ------------------------------------------------------------------ *
    5. Hero — the official lockup, leading on cream
  * ------------------------------------------------------------------ */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
+/* A block, not type on cream: dark field, cream ink, one drawing running
+   off the left edge. It mirrors the footer block at the other end of the
+   column, so the page reads as two blocks with the links between them. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  border-radius: 0 0 var(--r) var(--r);
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
 
-/* A sticker in the empty band above the lockup, cropped the way the
-   packaging crops its drawings. It hangs off the column, not the viewport,
-   so it stays beside the content on a wide screen instead of drifting into
-   the far corner. It sits in space the hero already had spare, so it costs
-   the column no height — and it is the only colour in the top third of the
-   page. Hidden where that band is too shallow to hold it without crowding
-   the lockup. */
+/* The block's drawing, on the LEFT so the page's illustrations are not all
+   stacked down one edge, cropped by the block the way the packaging crops
+   them. */
 .hero__art {
   position: absolute;
-  top: -.5rem; right: -1rem;
+  left: -1.9rem; bottom: -1.2rem;
   z-index: -1;
-  width: auto; height: 3.6rem;
-  transform: rotate(10deg);
+  width: auto; height: clamp(4.6rem, 11.5vh, 6.8rem);
+  transform: rotate(-9deg);
   pointer-events: none;
 }
 @media (max-height: 700px), (max-width: 359px) {
@@ -248,7 +259,8 @@ a { color: inherit; text-decoration: none; }
   width: 100%; max-width: var(--col);
   margin-inline: auto;
   padding-inline: var(--pad);
-  padding-top: calc(clamp(2.4rem, 6vh, 5rem) + env(safe-area-inset-top));
+  padding-top: calc(clamp(2rem, 5vh, 3.6rem) + env(safe-area-inset-top));
+  padding-bottom: clamp(1.5rem, 4vh, 2.6rem);
   text-align: center;
 }
 
@@ -277,20 +289,22 @@ a { color: inherit; text-decoration: none; }
 
 /* --- intro: the headline + its support line ---------------------- */
 .intro { text-align: center; }
+.hero .intro { margin-top: clamp(.9rem, 2.4vh, 1.7rem); }
 .intro__title {
   margin-inline: auto;
   max-width: 17ch;
   font-size: clamp(1.75rem, 8.4vw, 2.4rem);
   text-wrap: balance;
-  color: var(--fg-strong);
+  color: var(--hero-fg);
 }
 .intro__text {
   margin: var(--sp-block) auto 0;
-  /* a readable measure rather than a full-width slab */
-  max-width: 32ch;
+  /* narrow enough that the block's bottom-left corner stays clear for
+     the drawing, so neither is read through the other */
+  max-width: 25ch;
   font-size: .95rem; line-height: 1.55;
   text-wrap: pretty;
-  color: var(--fg-soft);
+  color: color-mix(in srgb, var(--hero-fg) 82%, var(--hero-bg));
 }
 
 /* ------------------------------------------------------------------ *
@@ -400,9 +414,12 @@ a { color: inherit; text-decoration: none; }
    Nothing is read through anything else. */
 .home__foot-art {
   position: absolute;
-  right: -2.4rem; bottom: -1.6rem;
-  width: auto; height: clamp(4rem, 10vh, 5.6rem);
-  transform: rotate(-8deg);
+  /* on the LEFT: the hero block's drawing is on that side and branches'
+     is on the right, so the three alternate down the page instead of
+     stacking along one edge */
+  left: -1.1rem; bottom: -1rem;
+  width: auto; height: clamp(5rem, 13vh, 7rem);
+  transform: rotate(-7deg);
   pointer-events: none;
 }
 /* the block's own ink, independent of the page theme */
@@ -763,7 +780,11 @@ a { color: inherit; text-decoration: none; }
   .link { padding: .8rem 1rem; }
   .link__label { font-size: 1.15rem; }
   .link__sub { font-size: .76rem; }
-  .hero__in { padding-top: calc(1.15rem + env(safe-area-inset-top)); }
+  .hero__in {
+    padding-top: calc(1.15rem + env(safe-area-inset-top));
+    padding-bottom: 1rem;
+  }
+  .hero .intro { margin-top: .75rem; }
 }
 @media (max-height: 620px) {
   .intro__title { font-size: 1.34rem; }
@@ -771,7 +792,11 @@ a { color: inherit; text-decoration: none; }
   .link { padding: .72rem .95rem; }
   .link__label { font-size: 1.08rem; }
   .social { width: 2.8rem; height: 2.8rem; }
-  .hero__in { padding-top: calc(1rem + env(safe-area-inset-top)); }
+  .hero__in {
+    padding-top: calc(1rem + env(safe-area-inset-top));
+    padding-bottom: .7rem;
+  }
+  .hero .intro { margin-top: .5rem; }
   .link--panel .link__txt { padding-right: 3.6rem; }
   .link__art { height: 4rem; }
 }

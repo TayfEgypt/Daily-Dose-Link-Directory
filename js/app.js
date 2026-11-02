@@ -61,15 +61,16 @@
       theme handler below repoints it on a change. The lockup already
       reads "Coffee Roasters", so nothing is set beneath it. */
   const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
-  const logoSrc = () => 'assets/img/logo-wide' + (isDark() ? '-dark' : '') + '.webp';
   /* The line art is drawn in a near-black maroon that vanishes on the
      forest field, so it ships in both inks, like the lockup. */
   const artSrc = (name) =>
     'assets/img/illus/' + name + (isDark() ? '-dark' : '') + '.svg';
 
+  /* The hero is a dark block in both themes, so the lockup on it is always
+     the cream ink and never swaps. */
   const logoBlock = () =>
     '<div class="brand">' +
-      '<img class="brand__mark" src="' + logoSrc() + '" ' +
+      '<img class="brand__mark" src="assets/img/logo-wide-dark.webp" ' +
         'width="1200" height="257" alt="Daily Dose Coffee Roasters" ' +
         'fetchpriority="high" decoding="async">' +
     '</div>';
@@ -86,6 +87,7 @@
     'cup-togo': { w: 233, h: 324 },
     'croissant': { w: 168, h: 185 },
     'pancakes': { w: 339, h: 176 },
+    'cutlery': { w: 174, h: 221 },
   };
 
   /* ink: 'auto'   follows the page
@@ -117,14 +119,16 @@
       '<p class="intro__text rise" style="--i:4">' + esc(SITE.about) + '</p>' +
     '</section>';
 
-  /* --- the hero: the lockup leading on cream ---------------------- */
+  /* --- the hero: a block, the way the packaging opens ------------- *
+     Lockup, headline and support line on one dark field with cream type,
+     and a drawing running off its left edge. The page then reads as two
+     blocks with the links between them, rather than as type floating on
+     cream. */
   const heroHtml = () =>
     '<header class="hero">' +
-      '<div class="hero__in">' +
-        artImg('hero__art', 'pancakes', 'auto') + logoBlock() +
-      '</div>' +
-    '</header>' +
-    '<div class="wrap">' + introBlock() + '</div>';
+      artImg('hero__art', 'hand-mug', 'cream') +
+      '<div class="hero__in">' + logoBlock() + introBlock() + '</div>' +
+    '</header>';
 
 
   /* ---------------------------------------------------------------- *
@@ -204,7 +208,7 @@
            page, so the height the column has spare stops reading as a
            hole above the social icons. */
         '<div class="home__foot">' +
-          artImg('home__foot-art', 'jug', 'cream') +
+          artImg('home__foot-art', 'cutlery', 'cream') +
           '<div class="wrap">' +
             '<div class="socials rise" style="--i:8">' +
               '<a class="social" href="' + esc(LINKS.instagram) + '" target="_blank" ' +
@@ -268,8 +272,8 @@
         '<div class="pagehead rise">' +
           '<h1 class="pagehead__title">find us.</h1>' +
           '<p class="pagehead__lede">Growing closer to wherever you are.</p>' +
-          '<img class="pagehead__art" data-art="cup-togo" src="' + artSrc('cup-togo') + '" ' +
-            'width="233" height="324" alt="" aria-hidden="true" decoding="async">' +
+          '<img class="pagehead__art" data-art="pancakes" src="' + artSrc('pancakes') + '" ' +
+            'width="339" height="176" alt="" aria-hidden="true" decoding="async">' +
         '</div>' +
         '<div class="branches">' + groups + '</div>' +
       '</div>'
@@ -569,11 +573,6 @@
       if (dark) root.setAttribute('data-theme', 'dark');
       else root.removeAttribute('data-theme');
       try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (err) { /* ignore */ }
-      /* green ink vanishes on the forest field and cream ink on the
-         cream, so the lockup follows the theme. */
-      document.querySelectorAll('.brand__mark').forEach((el) => {
-        el.setAttribute('src', logoSrc());
-      });
       document.querySelectorAll('[data-art]').forEach((el) => {
         el.setAttribute('src', artSrc(el.dataset.art));
       });

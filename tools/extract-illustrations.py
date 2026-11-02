@@ -122,7 +122,10 @@ def to_svg(rect, drs, title):
 # Some clusters pick up a neighbouring script label, which sits in the same
 # patch of page but is lettering rather than illustration. Keep only the ink
 # the drawing itself is in.
-KEEP_FILL = {"jug": {"#540804"}}
+# jug: drops a neighbouring script label.
+# cutlery: drops the small blue speck beside it, the one cold note in
+# an otherwise warm set.
+KEEP_FILL = {"jug": {"#540804"}, "cutlery": {"#540804"}}
 
 # The art is drawn in a near-black maroon, which disappears against the
 # forest green the site uses for dark mode (1.0:1 against it). Each
