@@ -113,9 +113,17 @@ The brand package is the design system: butter cream paper, green ink,
 Coolvetica display set lowercase with a trailing period, Google Sans for
 everything else.
 
-- **Colours** come straight from the company profile: paper `#FFF5D5`, green
-  `#2B773A`, forest `#083000`, cream-on-dark `#FFF6CF`, maroon `#51140F`,
-  clay `#B95940`.
+- **Colours** come from the brand decks: paper `#FFF5D5`, green `#2B773A`,
+  forest `#083000`, cream-on-dark `#FFF6CF`, maroon `#51140F`, terracotta
+  `#C66442`. The identity deck also carries a sky blue `#ABCADD` and a
+  keyword orange `#FE6239`; those live in the illustrations rather than in
+  type, where neither clears AA on cream.
+- **Illustrations** are the brand's own line art, in `assets/img/illus/`.
+  They exist nowhere as standalone files, so `tools/extract-illustrations.py`
+  lifts them out of the Visual Identity deck as SVGs. Each ships in two
+  inks: the original near-black maroon, and a cream version for dark mode,
+  where the maroon is 1.0:1 against the forest background and would vanish.
+  The script writes both; `artSrc()` in `js/app.js` picks per theme.
 - **Hierarchy runs through the palette, not through tint.** The brand green is
   already close to the 4.5:1 floor against the cream, so a washed-out version
   of it stops being legible. Display type and labels take the deep forest,
@@ -152,12 +160,16 @@ everything else.
   stretched or shifted.
 - **Home fits one phone screen without scrolling.** It is a `100dvh` flex
   column with the footer cluster pushed down by `margin-top: auto`, the larger
-  rhythm steps scale with viewport height, and three `max-height` tiers plus a
-  narrow-width tier trim type on smaller screens. Verified clean across 225
-  viewports, 320–540px wide by 540–1024px tall, in both themes, including at
-  every tier boundary. Nothing is ever truncated: below 544px tall — shorter
-  than any phone tested — the `@handle` line goes, since the icons beside it
-  lead to the same accounts.
+  rhythm steps scale with viewport height, and four `max-height` tiers plus a
+  narrow-width tier trim type and the illustration row on smaller screens.
+  Verified clean across 197 viewports, 320–540px wide by 540–1024px tall, in
+  both themes, including at every tier boundary. Nothing is ever truncated:
+  below 553px tall — shorter than any phone tested — the `@handle` line goes,
+  since the icons beside it lead to the same accounts.
+- **The column spreads rather than pools.** Free height is split between two
+  auto margins (above the links, above the illustration row) instead of
+  collecting into one gap above the footer, which is what the owners flagged
+  as an awkward hole on a tall screen.
 - **Tall screens are handled fluidly, not with a tier.** Because the column is
   a fixed set of blocks in a `100dvh` box, height the content does not claim
   collects as one gap above the footer. The rhythm steps and the hero's top

@@ -36,7 +36,10 @@
   --forest: #083000;   /* deep green field; the menus' own background */
   --cream:  #FFF6CF;   /* ink and cards on forest */
   --maroon: #51140F;   /* solid accent panels */
-  --clay:   #B95940;   /* display accent, secondary */
+  --clay:   #C66442;   /* terracotta: the display accent */
+  --sky:    #ABCADD;   /* the blues the illustrations are filled with */
+  --sky-pale: #C7ECFF;
+  --flame:  #FE6239;   /* the keyword orange */
 
   /* semantic — the dark block below remaps these */
   --bg:       var(--paper);
@@ -180,8 +183,12 @@ a { color: inherit; text-decoration: none; }
   display: flex; flex-direction: column;
   padding-bottom: calc(.9rem + env(safe-area-inset-bottom));
 }
-.home__links { margin-top: var(--sp-section); }
-.home__foot { margin-top: auto; padding-top: var(--sp-major); }
+/* Free height is split between two auto margins rather than collected
+   into one gap above the footer, so a tall screen spreads the column
+   instead of leaving a hole. The padding is the floor each gap keeps
+   once there is no free space left to share. */
+.home__links { padding-top: var(--sp-section); margin-top: auto; }
+.home__foot { padding-top: var(--sp-block); }
 
 /* Sub-pages keep their own bottom breathing room. */
 .subpage { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
@@ -295,7 +302,7 @@ a { color: inherit; text-decoration: none; }
 /* the quieter one: an outlined card on the cream */
 .link--quiet .link__label { color: var(--fg-strong); }
 .link--quiet {
-  border-color: var(--rule-firm);
+  border-color: var(--accent);
   background: color-mix(in srgb, var(--surface) 62%, transparent);
 }
 .link--quiet:hover, .link--quiet:focus-visible {
@@ -323,6 +330,41 @@ a { color: inherit; text-decoration: none; }
 }
 .link__go svg { width: 100%; height: 100%; }
 .link:hover .link__go, .link:focus-visible .link__go { transform: translateX(.28rem); opacity: 1; }
+
+/* ------------------------------------------------------------------ *
+   7b. Illustration frieze
+   ------------------------------------------------------------------
+   The brand's own line art, stacked the way its menus and packaging
+   stack it: overlapping, each piece tipped a little, sizes uneven.
+   It sits directly on the footer cluster and takes the height the
+   column has spare, so the page fills the screen instead of leaving a
+   gap there. Purely decorative — aria-hidden in the markup.
+ * ------------------------------------------------------------------ */
+.frieze {
+  --frieze-h: clamp(3.1rem, 9vh, 6rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: var(--sp-block);
+  /* half the usual gutter: the row is meant to run close to the edges,
+     the way the brand's blocks let the art bleed */
+  padding-inline: calc(var(--pad) * .5);
+  margin-top: auto;
+}
+.frieze__i {
+  flex: none;
+  width: auto;                       /* the attributes keep the ratio */
+  height: var(--frieze-h);
+  /* overlap, as a share of the row height so it tracks every tier */
+  margin-inline: calc(var(--frieze-h) * -.07);
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 90%;
+}
+.frieze__i:nth-child(1) { --rot: -7deg; height: calc(var(--frieze-h) * .92); z-index: 1; }
+.frieze__i:nth-child(2) { --rot:  6deg; height: calc(var(--frieze-h) * .76); z-index: 3; }
+.frieze__i:nth-child(3) { --rot: -4deg; height: calc(var(--frieze-h) * .74); z-index: 2; }
+.frieze__i:nth-child(4) { --rot:  9deg; height: var(--frieze-h);             z-index: 4; }
+.frieze__i:nth-child(5) { --rot: -6deg; height: calc(var(--frieze-h) * .66); z-index: 1; }
 
 /* ------------------------------------------------------------------ *
    8. Socials + sign-off
@@ -406,14 +448,23 @@ a { color: inherit; text-decoration: none; }
   background: var(--cream); color: var(--forest); border-color: var(--cream);
 }
 
-.pagehead { padding-top: 2rem; }
+.pagehead { position: relative; padding-top: 2rem; }
 .pagehead__title {
+  position: relative; z-index: 1;
   font-size: clamp(2.4rem, 11vw, 3.1rem);
-  color: var(--fg-strong);
+  color: var(--accent);
 }
 .pagehead__lede {
-  margin-top: .55rem;
+  position: relative; z-index: 1;
+  margin-top: .55rem; max-width: 24ch;
   font-size: .92rem; color: var(--fg-soft); text-wrap: pretty;
+}
+/* one piece of the line art, tucked into the corner the lede leaves free */
+.pagehead__art {
+  position: absolute; right: 0; bottom: -.4rem;
+  width: auto; height: clamp(4rem, 15vw, 5.6rem);
+  transform: rotate(9deg);
+  pointer-events: none;
 }
 
 /* ------------------------------------------------------------------ *
@@ -661,13 +712,14 @@ a { color: inherit; text-decoration: none; }
    The fluid gaps have already bottomed out by here, so the remaining
    savings come from type, which keeps every word rather than truncating
    the copy to make it fit. */
-@media (max-height: 760px) {
+@media (max-height: 790px) {
   .intro__title { font-size: clamp(1.42rem, 6vw, 1.72rem); }
   .intro__text { font-size: .85rem; line-height: 1.42; }
   .link { padding: .8rem 1rem; }
   .link__label { font-size: 1.15rem; }
   .link__sub { font-size: .76rem; }
   .hero__in { padding-top: calc(1.15rem + env(safe-area-inset-top)); }
+  .frieze { --frieze-h: clamp(2.6rem, 6.9vh, 3.9rem); }
 }
 @media (max-height: 620px) {
   .intro__title { font-size: 1.34rem; }
@@ -676,6 +728,10 @@ a { color: inherit; text-decoration: none; }
   .link__label { font-size: 1.08rem; }
   .social { width: 2.8rem; height: 2.8rem; }
   .hero__in { padding-top: calc(1rem + env(safe-area-inset-top)); }
+  /* Keep the middle three rather than shrinking all five into specks:
+     below this height the row is barely taller than a line of text. */
+  .frieze { --frieze-h: 2.9rem; padding-top: var(--sp-related); }
+  .frieze__i:nth-child(1), .frieze__i:nth-child(5) { display: none; }
 }
 /* The shortest phones in a browser with full chrome: the rhythm drops to
    fixed minimums and the remaining furniture shrinks a step. Every word
@@ -687,6 +743,7 @@ a { color: inherit; text-decoration: none; }
     --sp-section: .95rem;
     --sp-major: 1rem;
   }
+  .frieze { --frieze-h: 2.4rem; }
   .link { padding: .68rem .95rem; }
   .social { width: 2.65rem; height: 2.65rem; }
   .signoff { font-size: .82rem; }
@@ -695,9 +752,9 @@ a { color: inherit; text-decoration: none; }
 /* Last resort, and the only thing the page ever gives up: the @handle
    line, since the two icons beside it lead to the same accounts. The
    horizontal lockup freed enough height that this now only bites below
-   544px of visible page — shorter than any phone the page was verified
+   553px of visible page — shorter than any phone the page was verified
    against — where it used to go at 580px. */
-@media (max-height: 543px) {
+@media (max-height: 552px) {
   .handle { display: none; }
 }
 

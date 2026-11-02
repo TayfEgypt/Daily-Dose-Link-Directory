@@ -62,12 +62,38 @@
       reads "Coffee Roasters", so nothing is set beneath it. */
   const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
   const logoSrc = () => 'assets/img/logo-wide' + (isDark() ? '-dark' : '') + '.webp';
+  /* The line art is drawn in a near-black maroon that vanishes on the
+     forest field, so it ships in both inks, like the lockup. */
+  const artSrc = (name) =>
+    'assets/img/illus/' + name + (isDark() ? '-dark' : '') + '.svg';
 
   const logoBlock = () =>
     '<div class="brand">' +
       '<img class="brand__mark" src="' + logoSrc() + '" ' +
         'width="1200" height="257" alt="Daily Dose Coffee Roasters" ' +
         'fetchpriority="high" decoding="async">' +
+    '</div>';
+
+  /* The brand's own line art, pulled out of the identity deck by
+     tools/extract-illustrations.py. Decorative, so the row is hidden from
+     assistive tech; it also fills the space between the links and the
+     footer, which otherwise sat empty on a tall screen. Order is chosen
+     so the two blue pieces don't end up side by side. */
+  const FRIEZE = [
+    { src: 'jug', w: 350, h: 284 },
+    { src: 'matcha-bowl', w: 197, h: 203 },
+    { src: 'croissant', w: 168, h: 185 },
+    { src: 'cup-togo', w: 233, h: 324 },
+    { src: 'pancakes', w: 339, h: 176 },
+  ];
+
+  const friezeHtml = () =>
+    '<div class="frieze rise" style="--i:7" aria-hidden="true">' +
+      FRIEZE.map((f, i) => (
+        '<img class="frieze__i" style="--n:' + i + '" data-art="' + f.src + '" ' +
+          'src="' + artSrc(f.src) + '" ' +
+          'width="' + f.w + '" height="' + f.h + '" alt="" decoding="async">'
+      )).join('') +
     '</div>';
 
   /* The page's only h1, so the home page has a real heading. */
@@ -154,6 +180,7 @@
         '<div class="wrap home__links">' +
           '<nav class="links stack" aria-label="Main links">' + links + '</nav>' +
         '</div>' +
+        friezeHtml() +
         '<div class="wrap home__foot">' +
           '<div class="socials rise" style="--i:8">' +
             '<a class="social" href="' + esc(LINKS.instagram) + '" target="_blank" ' +
@@ -215,7 +242,9 @@
       '<div class="wrap wrap--wide subpage">' +
         '<div class="pagehead rise">' +
           '<h1 class="pagehead__title">find us.</h1>' +
-          '<p class="pagehead__lede">Every branch, with directions and its own menu.</p>' +
+          '<p class="pagehead__lede">Growing closer to wherever you are.</p>' +
+          '<img class="pagehead__art" data-art="cup-togo" src="' + artSrc('cup-togo') + '" ' +
+            'width="233" height="324" alt="" aria-hidden="true" decoding="async">' +
         '</div>' +
         '<div class="branches">' + groups + '</div>' +
       '</div>'
@@ -519,6 +548,9 @@
          cream, so the lockup follows the theme. */
       document.querySelectorAll('.brand__mark').forEach((el) => {
         el.setAttribute('src', logoSrc());
+      });
+      document.querySelectorAll('[data-art]').forEach((el) => {
+        el.setAttribute('src', artSrc(el.dataset.art));
       });
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', dark ? '#083000' : '#FFF5D5');

@@ -13,9 +13,7 @@
      repeats it here. */
   const SITE = {
     title: 'More than coffee. It’s a daily dose of everything good.',
-    about:
-      'Good coffee, good food, good people. Made for the everyday moments ' +
-      'that turn into something more.',
+    about: 'Speciality coffee, good food, and all the good stuff, daily.',
     /* the first line is set in the display face, lowercased by the CSS */
     signoff: ['Roasted in house, always.', 'See you tomorrow?'],
   };
