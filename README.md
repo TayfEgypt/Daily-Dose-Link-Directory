@@ -131,8 +131,11 @@ everything else.
   top a separate background was tried and rejected in review: it turned
   the page into two dark blocks with a cream strip between them, which is
   not what this page is.
-- **Drawings alternate down the page**, left in the hero, right on the
-  branches row, left in the footer, rather than stacking along one edge.
+- **Drawings are placed per corner, not by a rule.** The hero sticker sits
+  top right: the lockup's own sun mark is hard against its left edge, so a
+  sticker there stacks two round marks in one corner, while the space above
+  "dose" is empty. Branches is right, the footer is left. Alternating down
+  the column was tried and looked worse in the corner that mattered.
   Each is sized so the type beside it keeps a clear gutter — measured, not
   eyeballed: 15px in the hero, 23px on the branches row, 42px in the
   footer.

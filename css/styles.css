@@ -227,12 +227,13 @@ a { color: inherit; text-decoration: none; }
 
 /* A sticker in the band above the lockup, cropped by the corner. It hangs
    off the column, not the viewport, so it stays beside the content on a
-   wide screen. On the LEFT, so the page's drawings alternate rather than
-   stacking down one edge. Hidden where that band is too shallow to hold
-   it without crowding the lockup. */
+   wide screen. On the RIGHT: the lockup's own sun mark is hard against
+   the left edge, so a sticker there stacks two round marks in one corner,
+   while the space above "dose" is empty. Hidden where the band is too
+   shallow to hold it without crowding the lockup. */
 .hero__art {
   position: absolute;
-  top: -.4rem; left: -.6rem;
+  top: -.4rem; right: -.6rem;
   z-index: -1;
   width: auto; height: 4rem;
   transform: rotate(-8deg);
