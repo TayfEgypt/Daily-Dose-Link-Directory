@@ -65,12 +65,11 @@
      forest field, so it ships in both inks, like the lockup. */
   const artSrc = (name) =>
     'assets/img/illus/' + name + (isDark() ? '-dark' : '') + '.svg';
+  const logoSrc = () => 'assets/img/logo-wide' + (isDark() ? '-dark' : '') + '.webp';
 
-  /* The hero is a dark block in both themes, so the lockup on it is always
-     the cream ink and never swaps. */
   const logoBlock = () =>
     '<div class="brand">' +
-      '<img class="brand__mark" src="assets/img/logo-wide-dark.webp" ' +
+      '<img class="brand__mark" src="' + logoSrc() + '" ' +
         'width="1200" height="257" alt="Daily Dose Coffee Roasters" ' +
         'fetchpriority="high" decoding="async">' +
     '</div>';
@@ -119,16 +118,14 @@
       '<p class="intro__text rise" style="--i:4">' + esc(SITE.about) + '</p>' +
     '</section>';
 
-  /* --- the hero: a block, the way the packaging opens ------------- *
-     Lockup, headline and support line on one dark field with cream type,
-     and a drawing running off its left edge. The page then reads as two
-     blocks with the links between them, rather than as type floating on
-     cream. */
+  /* --- the hero: the lockup on the page's own ground -------------- */
   const heroHtml = () =>
     '<header class="hero">' +
-      artImg('hero__art', 'hand-mug', 'cream') +
-      '<div class="hero__in">' + logoBlock() + introBlock() + '</div>' +
-    '</header>';
+      '<div class="hero__in">' +
+        artImg('hero__art', 'pancakes', 'auto') + logoBlock() +
+      '</div>' +
+    '</header>' +
+    '<div class="wrap">' + introBlock() + '</div>';
 
 
   /* ---------------------------------------------------------------- *
@@ -573,6 +570,11 @@
       if (dark) root.setAttribute('data-theme', 'dark');
       else root.removeAttribute('data-theme');
       try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (err) { /* ignore */ }
+      /* green ink vanishes on the forest field and cream ink on the
+         cream, so the lockup follows the theme. */
+      document.querySelectorAll('.brand__mark').forEach((el) => {
+        el.setAttribute('src', logoSrc());
+      });
       document.querySelectorAll('[data-art]').forEach((el) => {
         el.setAttribute('src', artSrc(el.dataset.art));
       });

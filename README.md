@@ -126,12 +126,12 @@ everything else.
   `artImg()` in `js/app.js` picks the ink three ways — following the page,
   inverted for a block whose field is the opposite of the page, or always
   cream for a block that is dark in both themes.
-- **The page is two blocks with the links between them.** The hero is a
-  dark field with cream type — lockup, headline and support line on it —
-  and the footer is a full-bleed maroon field. The cream shows between
-  them, carrying the two link rows. Before this the top was type on cream
-  and read as plain.
-- **Drawings alternate down the page**, left on the hero, right on the
+- **The top stays on the page's own ground.** The lockup, headline and
+  support line sit on the cream, not on a field of their own. Giving the
+  top a separate background was tried and rejected in review: it turned
+  the page into two dark blocks with a cream strip between them, which is
+  not what this page is.
+- **Drawings alternate down the page**, left in the hero, right on the
   branches row, left in the footer, rather than stacking along one edge.
   Each is sized so the type beside it keeps a clear gutter — measured, not
   eyeballed: 15px in the hero, 23px on the branches row, 42px in the
