@@ -136,10 +136,20 @@ everything else.
   Each is sized so the type beside it keeps a clear gutter — measured, not
   eyeballed: 15px in the hero, 23px on the branches row, 42px in the
   footer.
+- **Coffee leads; food is the side note.** The home page runs a to-go cup,
+  the hand and mug, and the espresso machine; the croissant sits on the
+  branches page. An all-food set on a coffee roaster's site was the wrong
+  read.
 - **Not every drawing survives cropping.** A to-go cup rotated and cut
   becomes a cylinder with a band around it, and the jug is mostly a pour
-  arc, which at small size reads as a squiggle. The ones in use — the
-  croissant, the cutlery, the hand and mug — hold their silhouette.
+  arc, which at small size reads as a squiggle. The espresso machine is
+  cropped at the left edge only — the footer block's bottom is the page's
+  bottom, and cutting the machine there left nothing legible.
+- **The extractor cleans as it pulls.** Clusters on the deck's page pick
+  up whatever sits beside them: a script label next to the jug, the same
+  next to the espresso machine, and a small blue speck beside several.
+  `KEEP_FILL`, `DROP_BOX` and `DROP_FILL` in the script drop each by
+  colour or by position, which is why the set is all warm ink.
 - **One drawing per block, cropped by the block.** This is how the bags,
   the butter paper and the posters use them: a colour field, cream type in
   a column, and a single illustration set large and running off the edge.

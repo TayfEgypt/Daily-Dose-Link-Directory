@@ -87,6 +87,7 @@
     'croissant': { w: 168, h: 185 },
     'pancakes': { w: 339, h: 176 },
     'cutlery': { w: 174, h: 221 },
+    'espresso': { w: 661, h: 416 },
   };
 
   /* ink: 'auto'   follows the page
@@ -122,7 +123,7 @@
   const heroHtml = () =>
     '<header class="hero">' +
       '<div class="hero__in">' +
-        artImg('hero__art', 'pancakes', 'auto') + logoBlock() +
+        artImg('hero__art', 'cup-togo', 'auto') + logoBlock() +
       '</div>' +
     '</header>' +
     '<div class="wrap">' + introBlock() + '</div>';
@@ -167,7 +168,7 @@
        voice. */
     const rows = [
       { href: '#/branches', ico: 'pin', label: 'Branches.', tone: 'panel',
-        art: 'croissant',
+        art: 'hand-mug',
         sub: BRANCHES.length + ' locations · directions and menus' },
       { href: LINKS.review, ico: 'star', label: 'Leave a review.', tone: 'quiet',
         ink: 'accent', sub: 'Tell us how we did — it takes a minute', ext: true },
@@ -205,7 +206,7 @@
            page, so the height the column has spare stops reading as a
            hole above the social icons. */
         '<div class="home__foot">' +
-          artImg('home__foot-art', 'cutlery', 'cream') +
+          artImg('home__foot-art', 'espresso', 'cream') +
           '<div class="wrap">' +
             '<div class="socials rise" style="--i:8">' +
               '<a class="social" href="' + esc(LINKS.instagram) + '" target="_blank" ' +
@@ -269,8 +270,8 @@
         '<div class="pagehead rise">' +
           '<h1 class="pagehead__title">find us.</h1>' +
           '<p class="pagehead__lede">Growing closer to wherever you are.</p>' +
-          '<img class="pagehead__art" data-art="pancakes" src="' + artSrc('pancakes') + '" ' +
-            'width="339" height="176" alt="" aria-hidden="true" decoding="async">' +
+          '<img class="pagehead__art" data-art="croissant" src="' + artSrc('croissant') + '" ' +
+            'width="168" height="185" alt="" aria-hidden="true" decoding="async">' +
         '</div>' +
         '<div class="branches">' + groups + '</div>' +
       '</div>'

@@ -26,6 +26,7 @@ WANTED = {
     (1343, 332): "cutlery",
     (100, 634): "jug",
     (1509, 414): "hand-mug",
+    (122, 183): "espresso",
 }
 
 
@@ -127,6 +128,15 @@ def to_svg(rect, drs, title):
 # an otherwise warm set.
 KEEP_FILL = {"jug": {"#540804"}, "cutlery": {"#540804"}}
 
+# The espresso cluster also swallows the "everyday rituals" script that sits
+# beside it, which is the same terracotta as the machine's body, so it has to
+# go by position rather than by colour.
+DROP_BOX = {"espresso": fitz.Rect(500, 300, 820, 440)}
+
+# The one cold note in an otherwise warm set: a small blue speck drawn
+# beside some of the pieces. Dropped wherever it would show.
+DROP_FILL = {"hand-mug": {"#abcadd"}}
+
 # The art is drawn in a near-black maroon, which disappears against the
 # forest green the site uses for dark mode (1.0:1 against it). Each
 # illustration is therefore also written out with that ink swapped for
@@ -144,8 +154,16 @@ def main():
         if not name:
             continue
         keep = KEEP_FILL.get(name)
+        drop = DROP_BOX.get(name)
         if keep:
             drs = [d for d in drs if d.get("fill") and hex_of(d["fill"]) in keep]
+        if drop:
+            drs = [d for d in drs if not drop.contains(d["rect"])]
+        dropfill = DROP_FILL.get(name)
+        if dropfill:
+            drs = [d for d in drs
+                   if not (d.get("fill") and hex_of(d["fill"]) in dropfill)]
+        if keep or drop or dropfill:
             rect = fitz.Rect(drs[0]["rect"])
             for d in drs[1:]:
                 rect |= d["rect"]
