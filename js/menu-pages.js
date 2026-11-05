@@ -6,128 +6,13 @@ window.MENU_PAGES = {
     "pages": [
       {
         "src": "assets/menus/gouna/p01.webp",
-        "w": 827,
-        "h": 1746
+        "w": 2481,
+        "h": 1754
       },
       {
         "src": "assets/menus/gouna/p02.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p03.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p04.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p05.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p06.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p07.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p08.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p09.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p10.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p11.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p12.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p13.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p14.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p15.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p16.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p17.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p18.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p19.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p20.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p21.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p22.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p23.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p24.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/gouna/p25.webp",
-        "w": 827,
-        "h": 1746
+        "w": 2481,
+        "h": 1754
       }
     ],
     "pdf": "assets/menus/DD-Gouna-Menu.pdf"
@@ -136,128 +21,13 @@ window.MENU_PAGES = {
     "pages": [
       {
         "src": "assets/menus/cairo/p01.webp",
-        "w": 827,
-        "h": 1746
+        "w": 2835,
+        "h": 1949
       },
       {
         "src": "assets/menus/cairo/p02.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p03.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p04.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p05.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p06.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p07.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p08.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p09.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p10.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p11.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p12.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p13.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p14.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p15.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p16.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p17.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p18.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p19.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p20.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p21.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p22.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p23.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p24.webp",
-        "w": 827,
-        "h": 1746
-      },
-      {
-        "src": "assets/menus/cairo/p25.webp",
-        "w": 827,
-        "h": 1746
+        "w": 2835,
+        "h": 1949
       }
     ],
     "pdf": "assets/menus/DD-Cairo-Menu.pdf"

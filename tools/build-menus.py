@@ -10,9 +10,14 @@ retyped or re-laid-out. Run this whenever a menu changes.
     python tools/build-menus.py
 
 Inputs (edit SOURCES below if the filenames change)
-    DD Gouna Booklet (Gouna branch).pdf                 -> Abu Tig Marina
-    DD Cairo Booklet (Mivida and Majarrah branches).pdf  -> Mivida, Majarrah
-    DD Menu (The Drive and O West branches).jpeg         -> The Driive, O West
+    DDCR Gouna Menu [A3] (01112026).pdf          -> Abu Tig Marina
+    Mivida menu Updated.pdf                      -> Mivida
+    DD Menu (The Drive and O West branches).jpeg -> The Driive, O West
+    Downtown A4 menu.pdf                         -> West El Balad
+
+Gouna and Mivida changed from tall multi-page booklets to two-page
+landscape spreads in November 2026. The site handles either: app.js reads
+the first page's proportions and lays wide spreads out differently.
 
 Outputs
     assets/menus/<key>/pNN.webp   one image per page
@@ -43,18 +48,31 @@ DPI = 150        # 827x1746 px for a 5.5x11.6in page — crisp on retina
 QUALITY = 80
 
 SOURCES = [
-    # key,       source filename,                                        download name
-    ('gouna',    'DD Gouna Booklet (Gouna branch).pdf',                  'DD-Gouna-Menu.pdf'),
-    ('cairo',    'DD Cairo Booklet (Mivida and Majarrah branches).pdf',  'DD-Cairo-Menu.pdf'),
-    ('kiosk',    'DD Menu (The Drive and O West branches).jpeg',         'DD-Driive-OWest-Menu.jpeg'),
-    ('downtown', 'Downtown A4 menu.pdf',                                 'DD-WestElBalad-Menu.pdf'),
+    # key,       source filename,                                 download name
+    ('gouna',    'DDCR Gouna Menu [A3] (01112026).pdf',           'DD-Gouna-Menu.pdf'),
+    ('cairo',    'Mivida menu Updated.pdf',                       'DD-Cairo-Menu.pdf'),
+    ('kiosk',    'DD Menu (The Drive and O West branches).jpeg',  'DD-Driive-OWest-Menu.jpeg'),
+    ('downtown', 'Downtown A4 menu.pdf',                          'DD-WestElBalad-Menu.pdf'),
 ]
+
+
+def clear_pages(key):
+    """Drop the previous render.
+
+    A menu can come back with fewer pages than it had — Gouna went from 25
+    to 2 — and the leftovers would sit in the repo unreferenced.
+    """
+    d = os.path.join(OUT_DIR, key)
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.startswith('p') and f.endswith('.webp'):
+            os.remove(os.path.join(d, f))
 
 
 def render_pdf(key, path):
     doc = fitz.open(path)
     pages = []
-    os.makedirs(os.path.join(OUT_DIR, key), exist_ok=True)
+    clear_pages(key)
     for i, page in enumerate(doc):
         pix = page.get_pixmap(dpi=DPI)
         img = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
@@ -66,7 +84,7 @@ def render_pdf(key, path):
 
 def render_image(key, path):
     img = Image.open(path).convert('RGB')
-    os.makedirs(os.path.join(OUT_DIR, key), exist_ok=True)
+    clear_pages(key)
     rel = '%s/p01.webp' % key
     img.save(os.path.join(OUT_DIR, rel), 'WEBP', quality=84, method=6)
     return [{'src': 'assets/menus/' + rel, 'w': img.width, 'h': img.height}]

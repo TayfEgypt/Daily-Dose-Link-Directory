@@ -68,13 +68,20 @@ Four sets of artwork cover the five branches:
 
 | Artwork | Branches |
 |---|---|
-| `DD Gouna Booklet (Gouna branch).pdf` | Abu Tig Marina |
-| `DD Cairo Booklet (Mivida and Majarrah branches).pdf` | Mivida |
+| `DDCR Gouna Menu [A3] (01112026).pdf` | Abu Tig Marina |
+| `Mivida menu Updated.pdf` | Mivida |
 | `DD Menu (The Drive and O West branches).jpeg` | The Driive, O West |
 | `Downtown A4 menu.pdf` | West El Balad |
 
+Gouna and Mivida were tall multi-page booklets until November 2026 and are now
+two-page landscape spreads. Nothing had to change for that: `app.js` reads the
+first page's proportions and gives a wide spread its own treatment, and the
+build script clears the previous render so the pages a shorter menu no longer
+has do not linger.
+
 Zoom scales to the artwork rather than a fixed ceiling, so a dense page can be
-opened far enough to reach its source resolution.
+opened far enough to reach its source resolution — which matters more now, since
+a whole A3 spread on a phone is only legible zoomed.
 
 ### Updating a menu
 
