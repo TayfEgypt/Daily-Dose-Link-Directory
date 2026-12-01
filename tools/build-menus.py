@@ -12,8 +12,13 @@ retyped or re-laid-out. Run this whenever a menu changes.
 Inputs (edit SOURCES below if the filenames change)
     DDCR Gouna Menu [A3] (01112026).pdf          -> Abu Tig Marina
     Mivida menu Updated.pdf                      -> Mivida
-    DD Menu (The Drive and O West branches).jpeg -> The Driive, O West
+    DD Menu (The Drive and O West branches).jpeg -> The Driive
+    O West menu (01122026).jpg                   -> O West
     Downtown A4 menu.pdf                         -> West El Balad
+
+O West had its own menu from December 2026 and no longer shares The
+Driive's. The old artwork's filename still says both branches because it
+is the file The Driive is still served from.
 
 Gouna and Mivida changed from tall multi-page booklets to two-page
 landscape spreads in November 2026. The site handles either: app.js reads
@@ -52,6 +57,7 @@ SOURCES = [
     ('gouna',    'DDCR Gouna Menu [A3] (01112026).pdf',           'DD-Gouna-Menu.pdf'),
     ('cairo',    'Mivida menu Updated.pdf',                       'DD-Cairo-Menu.pdf'),
     ('kiosk',    'DD Menu (The Drive and O West branches).jpeg',  'DD-Driive-OWest-Menu.jpeg'),
+    ('owest',    'O West menu (01122026).jpg',                    'DD-OWest-Menu.jpg'),
     ('downtown', 'Downtown A4 menu.pdf',                          'DD-WestElBalad-Menu.pdf'),
 ]
 

@@ -64,14 +64,19 @@ aspect ratio, and the untouched original stays downloadable via the button in
 the menu screen's header. Tapping a page opens a full-screen viewer that zooms
 as deep as the source artwork allows.
 
-Four sets of artwork cover the five branches:
+Five sets of artwork cover the five branches:
 
 | Artwork | Branches |
 |---|---|
 | `DDCR Gouna Menu [A3] (01112026).pdf` | Abu Tig Marina |
 | `Mivida menu Updated.pdf` | Mivida |
-| `DD Menu (The Drive and O West branches).jpeg` | The Driive, O West |
+| `DD Menu (The Drive and O West branches).jpeg` | The Driive |
+| `O West menu (01122026).jpg` | O West |
 | `Downtown A4 menu.pdf` | West El Balad |
+
+O West shared The Driive's menu until December 2026 and now has its own.
+The older artwork's filename still names both branches because it is the
+file The Driive is still served from.
 
 Gouna and Mivida were tall multi-page booklets until November 2026 and are now
 two-page landscape spreads. Nothing had to change for that: `app.js` reads the

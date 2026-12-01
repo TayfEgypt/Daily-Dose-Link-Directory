@@ -42,6 +42,16 @@ window.MENU_PAGES = {
     ],
     "pdf": "assets/menus/DD-Driive-OWest-Menu.jpeg"
   },
+  "owest": {
+    "pages": [
+      {
+        "src": "assets/menus/owest/p01.webp",
+        "w": 1319,
+        "h": 1458
+      }
+    ],
+    "pdf": "assets/menus/DD-OWest-Menu.jpg"
+  },
   "downtown": {
     "pages": [
       {

@@ -43,7 +43,7 @@
       maps: 'https://maps.app.goo.gl/QeWSwuphXJHVDeLS9' },
     { id: 'driive', name: 'The Driive',     city: 'Cairo',    menu: 'kiosk',
       maps: 'https://maps.app.goo.gl/uTDzv42kKGwhGaCH8' },
-    { id: 'owest',  name: 'O West',         city: 'Cairo',    menu: 'kiosk',
+    { id: 'owest',  name: 'O West',         city: 'Cairo',    menu: 'owest',
       maps: 'https://maps.app.goo.gl/LSo5REE3WjPdb9Bv6' },
     { id: 'balad',  name: 'West El Balad',  city: 'Cairo',    menu: 'downtown',
       maps: 'https://maps.app.goo.gl/maiARtv5r14a2a4c7' },
