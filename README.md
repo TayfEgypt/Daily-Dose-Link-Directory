@@ -70,13 +70,12 @@ Five sets of artwork cover the five branches:
 |---|---|
 | `DDCR Gouna Menu [A3] (01112026).pdf` | Abu Tig Marina |
 | `Mivida menu Updated.pdf` | Mivida |
-| `DD Menu (The Drive and O West branches).jpeg` | The Driive |
+| `DD Driive menu (01122026).jpg` | The Driive |
 | `O West menu (01122026).jpg` | O West |
 | `Downtown A4 menu.pdf` | West El Balad |
 
-O West shared The Driive's menu until December 2026 and now has its own.
-The older artwork's filename still names both branches because it is the
-file The Driive is still served from.
+The Driive and O West shared one sheet until December 2026. Each has its
+own menu now, so no key is shared and every one names its branch.
 
 Gouna and Mivida were tall multi-page booklets until November 2026 and are now
 two-page landscape spreads. Nothing had to change for that: `app.js` reads the

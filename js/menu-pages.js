@@ -32,15 +32,15 @@ window.MENU_PAGES = {
     ],
     "pdf": "assets/menus/DD-Cairo-Menu.pdf"
   },
-  "kiosk": {
+  "driive": {
     "pages": [
       {
-        "src": "assets/menus/kiosk/p01.webp",
-        "w": 950,
-        "h": 1050
+        "src": "assets/menus/driive/p01.webp",
+        "w": 1319,
+        "h": 1458
       }
     ],
-    "pdf": "assets/menus/DD-Driive-OWest-Menu.jpeg"
+    "pdf": "assets/menus/DD-Driive-Menu.jpg"
   },
   "owest": {
     "pages": [

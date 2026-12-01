@@ -41,7 +41,7 @@
       maps: 'https://maps.app.goo.gl/qZ8e1FSmnMoZ8xxM9' },
     { id: 'mivida', name: 'Mivida',         city: 'Cairo',    menu: 'cairo',
       maps: 'https://maps.app.goo.gl/QeWSwuphXJHVDeLS9' },
-    { id: 'driive', name: 'The Driive',     city: 'Cairo',    menu: 'kiosk',
+    { id: 'driive', name: 'The Driive',     city: 'Cairo',    menu: 'driive',
       maps: 'https://maps.app.goo.gl/uTDzv42kKGwhGaCH8' },
     { id: 'owest',  name: 'O West',         city: 'Cairo',    menu: 'owest',
       maps: 'https://maps.app.goo.gl/LSo5REE3WjPdb9Bv6' },
